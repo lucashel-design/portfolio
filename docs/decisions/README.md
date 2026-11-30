@@ -15,3 +15,4 @@ Each record follows the same process:
 | 002 | [Design system](002-design-system.md)       | Accepted |
 | 003 | [Layout, sections and content](003-layout-and-content.md) | Accepted |
 | 004 | [Motion and scroll animations](004-motion.md) | Accepted |
+| 005 | [3D scene](005-3d-scene.md) | Accepted |

@@ -111,6 +111,8 @@ The project uses Tailwind CSS v4.
 
 - **2026-11-30 — after the Figma review (ADR 003):** added `surface-2` (`#e6e6e0` on paper,
   `#1a1a1a` on ink) for covers and cards, and the `animate-marquee` animation token.
+- **2026-11-30 — marquee removed (ADR 003):** the `animate-marquee` token and its keyframes
+  were deleted together with the marquee band.
   The design now lives in Figma ("Portfolio — Lucas Helfensteller"), with the same
   tokens as Figma variables and text styles.
 

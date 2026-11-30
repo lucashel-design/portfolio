@@ -12,7 +12,8 @@ that shaped this step:
 
 - The hero label says only "Junior Frontend Developer" (no city).
 - The hero must not list technologies, which can sound limiting; use adjectives instead.
-- The marquee band was not needed as designed. It now carries those adjectives.
+- The marquee band was not needed as designed. It first carried those adjectives instead
+  (see Revisions), and was later removed.
 
 ## Needs
 
@@ -80,7 +81,15 @@ that shaped this step:
 
 - New token **`surface-2`** (`#e6e6e0` on paper, `#1a1a1a` on ink) for covers and cards.
   `muted` on it passes AA (5.12:1 and 6.71:1).
-- New animation token **`animate-marquee`**, disabled by the reduced-motion rule.
+- New animation token **`animate-marquee`**, disabled by the reduced-motion rule
+  (removed later, see Revisions).
+
+## Revisions
+
+- **2026-11-30 — marquee removed.** Seen in the browser together with the 3D hero (ADR 005),
+  the adjectives band added nothing the hero and the About section did not already say, and
+  it competed visually with the particle sphere. Removed: the `Marquee` component, the
+  `marquee` key in the three dictionaries and the `animate-marquee` token.
 
 ## Consequences
 
@@ -96,7 +105,7 @@ src/
 ├─ content/site.ts              N5 — links, email, CV flag
 ├─ content/projects.ts          N1 — the three projects, in three languages
 ├─ components/layout/           N3 — Navbar, MobileMenu, Footer
-├─ components/sections/         Hero, Marquee, Work, ProjectCard, About, Journey, Contact (N6)
+├─ components/sections/         Hero, Work, ProjectCard, About, Journey, Contact (N6)
 ├─ components/ui/ProjectCover   N4
 ├─ app/[lang]/layout.tsx        N7 — metadata and hreflang
 └─ app/[lang]/projects/[slug]/  N2, N7

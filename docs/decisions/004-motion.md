@@ -18,7 +18,7 @@ ADR 002 (`--duration-*`, `--ease-*`).
 | N2 | Elements that enter when scrolled into view                  |
 | N3 | Scenes linked to the scroll position ("scrub")               |
 | N4 | Smooth, inertial scrolling                                   |
-| N5 | Micro-interactions (hover, marquee)                          |
+| N5 | Micro-interactions (hover)                                   |
 | N6 | Accessibility and performance                                |
 
 ## Options
@@ -41,7 +41,7 @@ ADR 002 (`--duration-*`, `--ease-*`).
   minifier rewrites `1000ms` as `1s`, a bug found while testing the build.)
 - **N4 → Lenis**, driven by GSAP's ticker so there is a single animation loop, and kept in
   sync with ScrollTrigger. Native `scroll-behavior: smooth` applies only when Lenis is off.
-- **N5 → CSS only** (already in place): hover transitions and the marquee keyframes.
+- **N5 → CSS only** (already in place): hover transitions.
 - **N6 → rules:**
   - Every animation runs inside `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`;
     with reduced motion, no GSAP animation and no Lenis.
