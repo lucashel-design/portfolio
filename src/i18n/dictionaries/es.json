@@ -34,9 +34,23 @@
       "Desde agosto de 2024 me formo como desarrollador en Mate Academy y estudio el CFGS de Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW). Hoy construyo interfaces con React, TypeScript y Next.js, y busco un equipo de producto donde lanzar funcionalidades reales y seguir creciendo."
     ],
     "toolboxLabel": "Herramientas",
-    "toolbox": ["React", "TypeScript", "Next.js", "JavaScript", "HTML y CSS", "Tailwind CSS", "Supabase", "SQL", "Git y GitHub"],
+    "toolbox": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "JavaScript",
+      "HTML y CSS",
+      "Tailwind CSS",
+      "Supabase",
+      "SQL",
+      "Git y GitHub"
+    ],
     "languagesLabel": "Idiomas",
-    "languages": ["Portugués — nativo", "Inglés — C1", "Español — B2"]
+    "languages": [
+      "Portugués — nativo",
+      "Inglés — C1",
+      "Español — B2"
+    ]
   },
   "journey": {
     "label": "03 / Trayectoria",
@@ -65,8 +79,18 @@
     "email": "Email",
     "message": "Mensaje",
     "send": "Enviar mensaje",
-    "formNote": "Por ahora se abre tu app de correo. Pronto habrá un formulario de verdad.",
-    "direct": "O escríbeme directamente"
+    "sending": "Enviando…",
+    "successTitle": "Mensaje enviado. ¡Gracias!",
+    "successText": "Suelo responder en un plazo de dos días laborables.",
+    "privacy": "Tus datos solo se usan para responderte.",
+    "direct": "O escríbeme directamente",
+    "errors": {
+      "name": "Escribe tu nombre.",
+      "email": "Escribe un email válido.",
+      "message": "Escribe al menos 10 caracteres.",
+      "rateLimit": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en una hora o escríbeme directamente.",
+      "server": "Algo ha fallado por mi parte. Escríbeme directamente por email."
+    }
   },
   "project": {
     "back": "Todos los proyectos",

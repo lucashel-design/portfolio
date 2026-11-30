@@ -34,9 +34,23 @@
       "Since August 2024 I have been training as a developer at Mate Academy, and I am studying Multiplatform and Web Application Development (DAM/DAW). Today I build interfaces with React, TypeScript and Next.js, and I am looking for a product team where I can ship real features and keep growing."
     ],
     "toolboxLabel": "Toolbox",
-    "toolbox": ["React", "TypeScript", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Supabase", "SQL", "Git & GitHub"],
+    "toolbox": [
+      "React",
+      "TypeScript",
+      "Next.js",
+      "JavaScript",
+      "HTML & CSS",
+      "Tailwind CSS",
+      "Supabase",
+      "SQL",
+      "Git & GitHub"
+    ],
     "languagesLabel": "Languages",
-    "languages": ["Portuguese — native", "English — C1", "Spanish — B2"]
+    "languages": [
+      "Portuguese — native",
+      "English — C1",
+      "Spanish — B2"
+    ]
   },
   "journey": {
     "label": "03 / Journey",
@@ -65,8 +79,18 @@
     "email": "Email",
     "message": "Message",
     "send": "Send message",
-    "formNote": "For now this opens your email app. A proper form is on its way.",
-    "direct": "Or write to me directly"
+    "sending": "Sending…",
+    "successTitle": "Message sent. Thank you!",
+    "successText": "I usually reply within two working days.",
+    "privacy": "Your details are only used to reply to you.",
+    "direct": "Or write to me directly",
+    "errors": {
+      "name": "Please enter your name.",
+      "email": "Please enter a valid email address.",
+      "message": "Please write at least 10 characters.",
+      "rateLimit": "Too many messages in a short time. Please try again in an hour, or email me directly.",
+      "server": "Something went wrong on my side. Please email me directly."
+    }
   },
   "project": {
     "back": "All projects",
