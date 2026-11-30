@@ -107,6 +107,13 @@ The project uses Tailwind CSS v4.
 - **Why:** cheap to build and easy to show in an interview. Storybook is too heavy for a
   site this size.
 
+## Revisions
+
+- **2026-11-30 — after the Figma review (ADR 003):** added `surface-2` (`#e6e6e0` on paper,
+  `#1a1a1a` on ink) for covers and cards, and the `animate-marquee` animation token.
+  The design now lives in Figma ("Portfolio — Lucas Helfensteller"), with the same
+  tokens as Figma variables and text styles.
+
 ## Consequences
 
 - ✅ Components never hard-code colors: `bg-surface text-fg` works in any section.
