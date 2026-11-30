@@ -12,3 +12,4 @@ Each record follows the same process:
 | #   | Decision                                   | Status   |
 | --- | ------------------------------------------ | -------- |
 | 001 | [Internationalization (i18n)](001-i18n.md) | Accepted |
+| 002 | [Design system](002-design-system.md)       | Accepted |
