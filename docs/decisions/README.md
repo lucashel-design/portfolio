@@ -14,3 +14,4 @@ Each record follows the same process:
 | 001 | [Internationalization (i18n)](001-i18n.md) | Accepted |
 | 002 | [Design system](002-design-system.md)       | Accepted |
 | 003 | [Layout, sections and content](003-layout-and-content.md) | Accepted |
+| 004 | [Motion and scroll animations](004-motion.md) | Accepted |
