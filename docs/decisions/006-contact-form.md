@@ -82,6 +82,17 @@ Production build in a headless browser, without a database configured:
 
 The end-to-end test with Neon and Resend is done once the accounts exist (see below).
 
+## Revisions
+
+- **2026-12-01 — success message scrolls into view.** In the first real test the page
+  reloaded and jumped to the top, while still showing "Message sent". Cause: the form was
+  submitted before React had taken over the page (in `next dev`, after `npm install` or an
+  `.env.local` edit, the first request can trigger a full reload). The browser then used the
+  no-JavaScript fallback: a native POST and a full page render with the success state, at the
+  top. Fix: the success message scrolls itself into view and takes the focus when it mounts,
+  which also runs after such a reload. Verified by blocking the JavaScript on the first load,
+  submitting, and letting the response page hydrate: it scrolls back to the message.
+
 ## Consequences
 
 - ✅ Messages are stored and I am notified; nothing depends on the visitor's email app.

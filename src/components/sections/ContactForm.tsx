@@ -9,6 +9,28 @@ const field =
   "border-0 border-b bg-transparent py-3 text-lg text-fg outline-offset-4 focus:border-fg aria-invalid:border-accent";
 const label = "flex flex-col gap-2 font-mono text-label uppercase text-muted";
 
+// Shown after a successful submit. On mount it scrolls itself into view and
+// takes the keyboard focus, so the visitor (and screen readers) land on it.
+// This also covers a full-page submit (before React has loaded, or without
+// JavaScript): after the reload, React mounts this component and scrolls
+// back to it instead of leaving the visitor at the top of the page.
+function SuccessMessage({ title, text }: { title: string; text: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.scrollIntoView({ block: "center" });
+    el.focus({ preventScroll: true });
+  }, []);
+
+  return (
+    <div ref={ref} role="status" tabIndex={-1} className="flex flex-col gap-4 border-t border-line pt-8 outline-none">
+      <p className="text-h2 font-medium">{title}</p>
+      <p className="text-muted">{text}</p>
+    </div>
+  );
+}
+
 export function ContactForm() {
   const { locale, dict } = useLanguage();
   const t = dict.contact;
@@ -22,12 +44,7 @@ export function ContactForm() {
   }, []);
 
   if (state.status === "success") {
-    return (
-      <div role="status" className="flex flex-col gap-4 border-t border-line pt-8">
-        <p className="text-h2 font-medium">{t.successTitle}</p>
-        <p className="text-muted">{t.successText}</p>
-      </div>
-    );
+    return <SuccessMessage title={t.successTitle} text={t.successText} />;
   }
 
   const values = state.status === "error" ? state.values : undefined;
