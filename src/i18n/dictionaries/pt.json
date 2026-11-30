@@ -1,0 +1,16 @@
+{
+  "nav": {
+    "projects": "Projetos",
+    "about": "Sobre mim",
+    "contact": "Contato"
+  },
+  "hero": {
+    "role": "Desenvolvedor Frontend Júnior",
+    "title": "Construo interfaces.",
+    "subtitle": "E aprendo algo novo todos os dias.",
+    "cta": "Ver projetos"
+  },
+  "languageSwitcher": {
+    "label": "Mudar idioma"
+  }
+}
