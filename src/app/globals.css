@@ -24,6 +24,10 @@
   --color-line-on-paper: #d6d6d0;
   --color-line-on-ink: #2a2a2a;
 
+  /* Second surface for placeholders and cards (added after the Figma review). */
+  --color-surface-2-on-paper: #e6e6e0;
+  --color-surface-2-on-ink: #1a1a1a;
+
   /* Fluid type scale: clamp(min, preferred, max). Sizes grow smoothly with
      the viewport instead of jumping at breakpoints. */
   --text-display: clamp(3.5rem, 11vw, 11rem);
@@ -51,6 +55,15 @@
   /* Motion: easing curves (ease-out-expo, ease-in-out-quart). */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+
+  /* Infinite horizontal scroll for the marquee band (animate-marquee).
+     Disabled automatically by the reduced-motion rule below. */
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* Fonts come from next/font (see app/[lang]/layout.tsx). "inline" makes
@@ -63,6 +76,7 @@
      below. Components use bg-surface / text-fg / text-accent and never
      need to know whether the section is dark or light. */
   --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -87,6 +101,7 @@
 :root,
 [data-theme="light"] {
   --surface: var(--color-paper);
+  --surface-2: var(--color-surface-2-on-paper);
   --fg: var(--color-ink);
   --muted: var(--color-muted-on-paper);
   --line: var(--color-line-on-paper);
@@ -95,6 +110,7 @@
 
 [data-theme="dark"] {
   --surface: var(--color-ink);
+  --surface-2: var(--color-surface-2-on-ink);
   --fg: var(--color-paper);
   --muted: var(--color-muted-on-ink);
   --line: var(--color-line-on-ink);
@@ -103,6 +119,10 @@
 
 /* 4. BASE STYLES ------------------------------------------------------------ */
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--surface);
     color: var(--fg);

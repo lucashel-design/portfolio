@@ -1,0 +1,144 @@
+import type { Locale } from "@/i18n/config";
+
+// A text that exists in every language. Record<Locale, string> makes
+// TypeScript reject a project that is missing a translation.
+type Localized = Record<Locale, string>;
+
+export type Project = {
+  slug: string; // used in the URL: /en/projects/<slug>
+  title: string; // product names are not translated
+  year: number;
+  stack: string[];
+  github: string;
+  live?: string; // optional: shown only when the project is deployed
+  summary: Localized;
+  problem: Localized;
+  decisions: { title: Localized; text: Localized }[];
+};
+
+// Order = order on the home page. The first one is featured (full width).
+export const projects: Project[] = [
+  {
+    slug: "finance-tracker",
+    title: "Finance Tracker",
+    year: 2026,
+    stack: ["React", "TypeScript", "Supabase", "Vite", "PWA"],
+    github: "https://github.com/lucashel-design/finance-tracker",
+    summary: {
+      en: "A personal finance app with sync across devices, smart spreadsheet import and private, on-device insights.",
+      es: "Una app de finanzas personales con sincronización entre dispositivos, importación inteligente de hojas de cálculo e insights privados en el propio dispositivo.",
+      pt: "Um app de finanças pessoais com sincronização entre dispositivos, importação inteligente de planilhas e insights privados no próprio dispositivo.",
+    },
+    problem: {
+      en: "Keeping track of daily spending means importing bank exports, categorising hundreds of movements and understanding where the money goes — without handing personal financial data to third parties.",
+      es: "Controlar los gastos diarios implica importar extractos del banco, categorizar cientos de movimientos y entender a dónde va el dinero, sin entregar datos financieros personales a terceros.",
+      pt: "Controlar os gastos do dia a dia significa importar extratos do banco, categorizar centenas de movimentações e entender para onde vai o dinheiro, sem entregar dados financeiros pessoais a terceiros.",
+    },
+    decisions: [
+      {
+        title: { en: "Supabase with Row Level Security", es: "Supabase con Row Level Security", pt: "Supabase com Row Level Security" },
+        text: {
+          en: "Authentication and sync between devices, with database rules so every user can only read and write their own transactions.",
+          es: "Autenticación y sincronización entre dispositivos, con reglas en la base de datos para que cada usuario solo pueda leer y escribir sus propias transacciones.",
+          pt: "Autenticação e sincronização entre dispositivos, com regras no banco de dados para que cada usuário só possa ler e escrever as próprias transações.",
+        },
+      },
+      {
+        title: { en: "Insights computed in the browser", es: "Insights calculados en el navegador", pt: "Insights calculados no navegador" },
+        text: {
+          en: "Monthly comparisons, anomalies and repeated purchases are deterministic and run locally: no transaction is sent to an AI provider.",
+          es: "Las comparaciones mensuales, anomalías y compras repetidas son deterministas y se ejecutan en local: ninguna transacción se envía a un proveedor de IA.",
+          pt: "Comparações mensais, anomalias e compras repetidas são determinísticas e rodam localmente: nenhuma transação é enviada a um provedor de IA.",
+        },
+      },
+      {
+        title: { en: "An import that learns", es: "Una importación que aprende", pt: "Uma importação que aprende" },
+        text: {
+          en: "Large Excel/CSV files are imported in batches with a preview of recognised, pending, invalid and duplicate rows. Corrections are saved as per-user merchant rules.",
+          es: "Los archivos Excel/CSV grandes se importan por lotes con una vista previa de filas reconocidas, pendientes, inválidas y duplicadas. Las correcciones se guardan como reglas de comercios por usuario.",
+          pt: "Arquivos Excel/CSV grandes são importados em lotes, com uma prévia das linhas reconhecidas, pendentes, inválidas e duplicadas. As correções viram regras de estabelecimentos por usuário.",
+        },
+      },
+      {
+        title: { en: "Installable PWA", es: "PWA instalable", pt: "PWA instalável" },
+        text: {
+          en: "Bottom navigation for one-handed use, a cached interface and an offline queue that syncs new entries when the connection returns.",
+          es: "Navegación inferior para usar con una mano, interfaz en caché y una cola offline que sincroniza los nuevos movimientos al volver la conexión.",
+          pt: "Navegação inferior para usar com uma mão, interface em cache e uma fila offline que sincroniza os novos lançamentos quando a conexão volta.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "lucca-fuerte-cocina",
+    title: "Lucca.Fuerte Cocina",
+    year: 2026,
+    stack: ["Next.js", "React", "TypeScript"],
+    github: "https://github.com/lucashel-design/lucca-fuerte-cocina",
+    summary: {
+      en: "A “today I’m cooking X” MVP: a chef-style coach turns a craving into a recipe and guides you step by step, with timers.",
+      es: "Un MVP de “hoy cocino X”: un coach tipo chef convierte un antojo en receta y te guía paso a paso, con temporizadores.",
+      pt: "Um MVP de “hoje eu cozinho X”: um coach estilo chef transforma uma vontade em receita e te guia passo a passo, com timers.",
+    },
+    problem: {
+      en: "A recipe is hard to follow while you are actually cooking. The app keeps one step on screen at a time, with a timer whenever the step needs one.",
+      es: "Una receta es difícil de seguir mientras estás cocinando. La app muestra un paso cada vez, con temporizador cuando el paso lo necesita.",
+      pt: "Uma receita é difícil de seguir enquanto você está cozinhando. O app mostra um passo por vez, com timer sempre que o passo precisa.",
+    },
+    decisions: [
+      {
+        title: { en: "Recipe as structured JSON", es: "Receta en JSON estructurado", pt: "Receita em JSON estruturado" },
+        text: {
+          en: "The recipe is generated as JSON, so the interface can render ingredients, steps and timers instead of a block of text.",
+          es: "La receta se genera en JSON, para que la interfaz pueda mostrar ingredientes, pasos y temporizadores en lugar de un bloque de texto.",
+          pt: "A receita é gerada em JSON, para que a interface mostre ingredientes, passos e timers em vez de um bloco de texto.",
+        },
+      },
+      {
+        title: { en: "Step-by-step cooking mode", es: "Modo cocina paso a paso", pt: "Modo cozinha passo a passo" },
+        text: {
+          en: "One step at a time with a built-in timer, designed to be used with busy hands.",
+          es: "Un paso cada vez con temporizador integrado, pensado para usarse con las manos ocupadas.",
+          pt: "Um passo por vez com timer integrado, pensado para usar com as mãos ocupadas.",
+        },
+      },
+    ],
+  },
+  {
+    slug: "project-planner-ai",
+    title: "Project Planner AI",
+    year: 2026,
+    stack: ["JavaScript", "HTML", "CSS", "LocalStorage"],
+    github: "https://github.com/lucashel-design/project-planner-ai",
+    summary: {
+      en: "Turns a simple idea into a structured project through a guided briefing, tasks and progress tracking.",
+      es: "Convierte una idea sencilla en un proyecto estructurado mediante un briefing guiado, tareas y seguimiento del progreso.",
+      pt: "Transforma uma ideia simples em um projeto estruturado com um briefing guiado, tarefas e acompanhamento do progresso.",
+    },
+    problem: {
+      en: "Starting a project from an empty structure is hard. The app starts from the idea and asks the right questions to turn it into a clear plan.",
+      es: "Empezar un proyecto desde una estructura vacía es difícil. La app parte de la idea y hace las preguntas adecuadas para convertirla en un plan claro.",
+      pt: "Começar um projeto a partir de uma estrutura vazia é difícil. O app parte da ideia e faz as perguntas certas para transformá-la em um plano claro.",
+    },
+    decisions: [
+      {
+        title: { en: "No framework, on purpose", es: "Sin framework, a propósito", pt: "Sem framework, de propósito" },
+        text: {
+          en: "Built with vanilla JavaScript to practise state management, DOM updates and code organisation from first principles.",
+          es: "Hecho con JavaScript puro para practicar gestión de estado, actualizaciones del DOM y organización del código desde la base.",
+          pt: "Feito com JavaScript puro para praticar gerenciamento de estado, atualizações do DOM e organização do código desde a base.",
+        },
+      },
+      {
+        title: { en: "Persistence with LocalStorage", es: "Persistencia con LocalStorage", pt: "Persistência com LocalStorage" },
+        text: {
+          en: "Projects and their history are saved in the browser, so users can close the tab and resume their work later.",
+          es: "Los proyectos y su historial se guardan en el navegador, así el usuario puede cerrar la pestaña y retomar su trabajo después.",
+          pt: "Os projetos e o histórico ficam salvos no navegador, então o usuário pode fechar a aba e retomar o trabalho depois.",
+        },
+      },
+    ],
+  },
+];
+
+export const getProject = (slug: string) => projects.find((p) => p.slug === slug);

@@ -1,16 +1,89 @@
 {
+  "meta": {
+    "title": "Lucas Helfensteller — Junior Frontend Developer",
+    "description": "Portfolio of Lucas Helfensteller, Junior Frontend Developer building with React, TypeScript and Next.js. From professional kitchens to frontend."
+  },
   "nav": {
-    "projects": "Projects",
+    "home": "Lucas Helfensteller — home",
+    "work": "Work",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "languageSwitcher": {
+    "label": "Change language"
   },
   "hero": {
     "role": "Junior Frontend Developer",
     "title": "I build interfaces.",
-    "subtitle": "And I learn something new every day.",
-    "cta": "See projects"
+    "subtitle": "From professional kitchens to frontend: precise, consistent work, made to be used.",
+    "cta": "See my work",
+    "cv": "Download CV"
   },
-  "languageSwitcher": {
-    "label": "Change language"
+  "marquee": ["Precise", "Curious", "Calm under pressure", "Detail-oriented", "Always learning"],
+  "work": {
+    "label": "01 / Work",
+    "title": "Selected work",
+    "viewProject": "View project"
+  },
+  "about": {
+    "label": "02 / About",
+    "title": "From the kitchen to the code. I bring both.",
+    "body": [
+      "Years in fast-paced professional kitchens taught me to deliver precise, consistent work under pressure and with priorities that change by the minute.",
+      "Since August 2024 I have been training as a developer at Mate Academy, and I am studying Multiplatform and Web Application Development (DAM/DAW). Today I build interfaces with React, TypeScript and Next.js, and I am looking for a product team where I can ship real features and keep growing."
+    ],
+    "toolboxLabel": "Toolbox",
+    "toolbox": ["React", "TypeScript", "Next.js", "JavaScript", "HTML & CSS", "Tailwind CSS", "Supabase", "SQL", "Git & GitHub"],
+    "languagesLabel": "Languages",
+    "languages": ["Portuguese — native", "English — C1", "Spanish — B2"]
+  },
+  "journey": {
+    "label": "03 / Journey",
+    "items": [
+      {
+        "period": "Since 08/2024",
+        "title": "Full Stack Developer course — Mate Academy",
+        "text": "Frontend focus with Git, HTML, CSS, JavaScript, TypeScript and React, plus backend fundamentals with Node.js and SQL."
+      },
+      {
+        "period": "Now",
+        "title": "Higher VET in Multiplatform & Web App Development (DAM/DAW)",
+        "text": "First year: programming, databases, computer systems, development environments and markup languages."
+      },
+      {
+        "period": "Before",
+        "title": "Cook — professional kitchens",
+        "text": "Fast-paced service in Cádiz: teamwork, attention to detail and calm under pressure."
+      }
+    ]
+  },
+  "contact": {
+    "label": "04 / Contact",
+    "title": "Let's build something.",
+    "name": "Name",
+    "email": "Email",
+    "message": "Message",
+    "send": "Send message",
+    "formNote": "For now this opens your email app. A proper form is on its way.",
+    "direct": "Or write to me directly"
+  },
+  "project": {
+    "back": "All projects",
+    "caseStudy": "Case study",
+    "role": "Role",
+    "roleValue": "Design & development",
+    "stack": "Stack",
+    "year": "Year",
+    "live": "Live site",
+    "code": "Code on GitHub",
+    "problem": "The problem",
+    "decisions": "Key decisions",
+    "next": "Next project"
+  },
+  "footer": {
+    "built": "Built with Next.js · Designed in Figma",
+    "top": "Back to top"
   }
 }

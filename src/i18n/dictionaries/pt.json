@@ -1,16 +1,89 @@
 {
+  "meta": {
+    "title": "Lucas Helfensteller — Desenvolvedor Frontend Júnior",
+    "description": "Portfólio de Lucas Helfensteller, Desenvolvedor Frontend Júnior que constrói com React, TypeScript e Next.js. Das cozinhas profissionais para o frontend."
+  },
   "nav": {
-    "projects": "Projetos",
+    "home": "Lucas Helfensteller — início",
+    "work": "Projetos",
     "about": "Sobre mim",
-    "contact": "Contato"
+    "contact": "Contato",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu"
+  },
+  "languageSwitcher": {
+    "label": "Mudar idioma"
   },
   "hero": {
     "role": "Desenvolvedor Frontend Júnior",
     "title": "Construo interfaces.",
-    "subtitle": "E aprendo algo novo todos os dias.",
-    "cta": "Ver projetos"
+    "subtitle": "Das cozinhas profissionais para o frontend: trabalho preciso e consistente, feito para ser usado.",
+    "cta": "Ver meus projetos",
+    "cv": "Baixar CV"
   },
-  "languageSwitcher": {
-    "label": "Mudar idioma"
+  "marquee": ["Preciso", "Curioso", "Calma sob pressão", "Atento aos detalhes", "Sempre aprendendo"],
+  "work": {
+    "label": "01 / Projetos",
+    "title": "Trabalhos selecionados",
+    "viewProject": "Ver projeto"
+  },
+  "about": {
+    "label": "02 / Sobre mim",
+    "title": "Da cozinha para o código. Trago os dois.",
+    "body": [
+      "Anos em cozinhas profissionais de ritmo intenso me ensinaram a entregar um trabalho preciso e consistente sob pressão e com prioridades que mudam a cada minuto.",
+      "Desde agosto de 2024 eu me formo como desenvolvedor na Mate Academy e estudo o curso técnico superior de Desenvolvimento de Aplicações Multiplataforma e Web (DAM/DAW). Hoje construo interfaces com React, TypeScript e Next.js, e procuro um time de produto onde eu possa entregar funcionalidades reais e continuar crescendo."
+    ],
+    "toolboxLabel": "Ferramentas",
+    "toolbox": ["React", "TypeScript", "Next.js", "JavaScript", "HTML e CSS", "Tailwind CSS", "Supabase", "SQL", "Git e GitHub"],
+    "languagesLabel": "Idiomas",
+    "languages": ["Português — nativo", "Inglês — C1", "Espanhol — B2"]
+  },
+  "journey": {
+    "label": "03 / Trajetória",
+    "items": [
+      {
+        "period": "Desde 08/2024",
+        "title": "Curso Full Stack Developer — Mate Academy",
+        "text": "Foco em frontend com Git, HTML, CSS, JavaScript, TypeScript e React, além de fundamentos de backend com Node.js e SQL."
+      },
+      {
+        "period": "Agora",
+        "title": "Técnico superior em Desenvolvimento de Aplicações Multiplataforma e Web (DAM/DAW)",
+        "text": "Primeiro ano: programação, bancos de dados, sistemas informáticos, ambientes de desenvolvimento e linguagens de marcação."
+      },
+      {
+        "period": "Antes",
+        "title": "Cozinheiro — cozinhas profissionais",
+        "text": "Serviço de ritmo intenso em Cádiz: trabalho em equipe, atenção aos detalhes e calma sob pressão."
+      }
+    ]
+  },
+  "contact": {
+    "label": "04 / Contato",
+    "title": "Vamos construir algo.",
+    "name": "Nome",
+    "email": "E-mail",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "formNote": "Por enquanto isto abre o seu app de e-mail. Um formulário de verdade está a caminho.",
+    "direct": "Ou me escreva diretamente"
+  },
+  "project": {
+    "back": "Todos os projetos",
+    "caseStudy": "Estudo de caso",
+    "role": "Função",
+    "roleValue": "Design e desenvolvimento",
+    "stack": "Stack",
+    "year": "Ano",
+    "live": "Ver ao vivo",
+    "code": "Código no GitHub",
+    "problem": "O problema",
+    "decisions": "Decisões principais",
+    "next": "Próximo projeto"
+  },
+  "footer": {
+    "built": "Feito com Next.js · Desenhado no Figma",
+    "top": "Voltar ao topo"
   }
 }
