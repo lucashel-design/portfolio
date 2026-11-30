@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+This folder records the important technical decisions made while building this portfolio.
+
+Each record follows the same process:
+
+1. **Needs**: what the feature must do.
+2. **Options**: the tools or approaches available for each need.
+3. **Decision**: what was chosen, and why.
+4. **Consequences**: what we gain, what we give up, and what could change later.
+
+| #   | Decision                                   | Status   |
+| --- | ------------------------------------------ | -------- |
+| 001 | [Internationalization (i18n)](001-i18n.md) | Accepted |
