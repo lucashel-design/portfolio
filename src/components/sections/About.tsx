@@ -1,6 +1,7 @@
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Section } from "@/components/ui/Section";
 import { Label } from "@/components/ui/Label";
+import { RevealText } from "@/components/motion/RevealText";
 
 export function About({ dict }: { dict: Dictionary }) {
   const { about } = dict;
@@ -11,7 +12,7 @@ export function About({ dict }: { dict: Dictionary }) {
           <Label>{about.label}</Label>
         </div>
         <div className="md:col-span-8">
-          <h2 className="text-h2 font-medium">{about.title}</h2>
+          <RevealText className="text-h2 font-medium">{about.title}</RevealText>
           <div className="mt-10 max-w-2xl space-y-6 text-lead text-muted">
             {about.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>

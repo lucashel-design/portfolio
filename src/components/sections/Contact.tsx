@@ -3,6 +3,7 @@ import type { Dictionary } from "@/i18n/get-dictionary";
 import { Section } from "@/components/ui/Section";
 import { Label } from "@/components/ui/Label";
 import { cvPath, site } from "@/content/site";
+import { GrowOnScroll } from "@/components/motion/GrowOnScroll";
 
 const field =
   "border-0 border-b border-muted bg-transparent py-3 text-lg text-fg outline-offset-4 focus:border-fg";
@@ -12,7 +13,9 @@ export function Contact({ locale, dict }: { locale: Locale; dict: Dictionary }) 
   return (
     <Section id="contact" theme="dark" className="pb-16">
       <Label>{contact.label}</Label>
-      <h2 className="mt-6 text-display font-medium">{contact.title}</h2>
+      <GrowOnScroll className="mt-6">
+        <h2 className="text-display font-medium">{contact.title}</h2>
+      </GrowOnScroll>
 
       <div className="mt-16 grid gap-16 md:grid-cols-2">
         {/* Temporary: a mailto form needs no backend. Step 7 replaces it

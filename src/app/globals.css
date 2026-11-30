@@ -119,7 +119,8 @@
 
 /* 4. BASE STYLES ------------------------------------------------------------ */
 @layer base {
-  html {
+  /* Native smooth anchors only when Lenis is not running (it adds .lenis). */
+  html:not(.lenis) {
     scroll-behavior: smooth;
   }
 
@@ -141,7 +142,24 @@
   }
 }
 
-/* 5. ACCESSIBILITY: REDUCED MOTION -------------------------------------------
+/* 5. REVEAL ANIMATIONS ------------------------------------------------------
+   Elements marked data-reveal start hidden ONLY when JavaScript is enabled and
+   motion is allowed; GSAP then makes them visible as it animates them.
+   Safety net: if the script never runs, a CSS animation shows them after 2.5s. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    visibility: hidden;
+    animation: reveal-fallback 0s 2.5s forwards;
+  }
+}
+
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+
+/* 6. ACCESSIBILITY: REDUCED MOTION -------------------------------------------
    Visitors who enabled "Reduce motion" in their OS (e.g. because animations
    cause them nausea) get an almost static site. */
 @media (prefers-reduced-motion: reduce) {

@@ -6,6 +6,7 @@ import { getDictionary } from "@/i18n/get-dictionary";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -52,6 +53,7 @@ export default async function RootLayout({
     <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body id="top" className="relative min-h-svh">
         <LanguageProvider locale={lang} dict={dict}>
+          <SmoothScroll />
           <Navbar locale={lang} dict={dict} />
           {children}
           <Footer dict={dict} />
