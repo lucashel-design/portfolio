@@ -6,11 +6,13 @@ import { Button } from "@/components/ui/Button";
 import { cvPath, site } from "@/content/site";
 import { RevealText } from "@/components/motion/RevealText";
 import { Reveal } from "@/components/motion/Reveal";
+import { HeroScene } from "@/components/three/HeroScene";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
   return (
-    <section data-theme="dark" className="flex min-h-svh items-end bg-surface pt-32 pb-16 text-fg md:pb-24">
-      <Container>
+    <section data-theme="dark" className="relative flex min-h-svh items-end overflow-hidden bg-surface pt-32 pb-16 text-fg md:pb-24">
+      <HeroScene />
+      <Container className="relative">
         <Label>{dict.hero.role}</Label>
         <RevealText as="h1" trigger="load" className="mt-6 text-display font-medium">
           {dict.hero.title}
