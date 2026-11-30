@@ -16,3 +16,4 @@ Each record follows the same process:
 | 003 | [Layout, sections and content](003-layout-and-content.md) | Accepted |
 | 004 | [Motion and scroll animations](004-motion.md) | Accepted |
 | 005 | [3D scene](005-3d-scene.md) | Accepted |
+| 006 | [Contact form and database](006-contact-form.md) | Accepted |
