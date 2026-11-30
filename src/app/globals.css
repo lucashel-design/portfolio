@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* =========================================================================
+   Design system — see docs/decisions/002-design-system.md
+   ========================================================================= */
+
+/* 1. RAW TOKENS ------------------------------------------------------------
+   The palette itself. Every value here becomes a Tailwind utility
+   (bg-ink, text-paper...) AND a CSS variable (--color-ink...), so GSAP and
+   the 3D scene can read the same values later. */
+@theme {
+  /* Near-black and near-white: pure #000/#fff is harsh on screens. */
+  --color-ink: #0a0a0a;
+  --color-paper: #f4f4f0;
+
+  /* Electric blue accent, in two shades: the same blue cannot pass
+     WCAG AA contrast on both a light and a dark background. */
+  --color-accent-on-paper: #2348ff; /* 5.53:1 on paper */
+  --color-accent-on-ink: #6b8cff; /* 6.43:1 on ink */
+
+  /* Secondary text and dividers for each background. */
+  --color-muted-on-paper: #5f5f5a; /* 5.82:1 on paper */
+  --color-muted-on-ink: #a1a19c; /* 7.63:1 on ink */
+  --color-line-on-paper: #d6d6d0;
+  --color-line-on-ink: #2a2a2a;
+
+  /* Fluid type scale: clamp(min, preferred, max). Sizes grow smoothly with
+     the viewport instead of jumping at breakpoints. */
+  --text-display: clamp(3.5rem, 11vw, 11rem);
+  --text-display--line-height: 0.88;
+  --text-display--letter-spacing: -0.05em;
+
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h1--line-height: 0.95;
+  --text-h1--letter-spacing: -0.04em;
+
+  --text-h2: clamp(1.75rem, 3.5vw, 3rem);
+  --text-h2--line-height: 1.05;
+  --text-h2--letter-spacing: -0.03em;
+
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+
+  --text-label: 0.75rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.12em;
+
+  /* Max width of the site content: max-w-site. */
+  --container-site: 90rem;
+
+  /* Motion: easing curves (ease-out-expo, ease-in-out-quart). */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
+/* Fonts come from next/font (see app/[lang]/layout.tsx). "inline" makes
+   Tailwind use the variable itself instead of copying its value. */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /* Semantic colors: they point to whatever the current theme defines
+     below. Components use bg-surface / text-fg / text-accent and never
+     need to know whether the section is dark or light. */
+  --color-surface: var(--surface);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* 2. NON-COLOR TOKENS ------------------------------------------------------
+   Values Tailwind has no namespace for. Used with the variable syntax,
+   e.g. py-(--space-section) or duration-(--duration-base). */
+:root {
+  --space-section: clamp(6rem, 14vw, 12rem);
+  --space-gutter: clamp(1.25rem, 4vw, 3rem);
+
+  --duration-fast: 200ms;
+  --duration-base: 500ms;
+  --duration-slow: 1000ms;
+}
+
+/* 3. THEMES ----------------------------------------------------------------
+   Art-directed sections: each <Section theme="dark|light"> sets
+   data-theme, and every semantic color inside it switches automatically. */
+:root,
+[data-theme="light"] {
+  --surface: var(--color-paper);
+  --fg: var(--color-ink);
+  --muted: var(--color-muted-on-paper);
+  --line: var(--color-line-on-paper);
+  --accent: var(--color-accent-on-paper);
+}
+
+[data-theme="dark"] {
+  --surface: var(--color-ink);
+  --fg: var(--color-paper);
+  --muted: var(--color-muted-on-ink);
+  --line: var(--color-line-on-ink);
+  --accent: var(--color-accent-on-ink);
+}
+
+/* 4. BASE STYLES ------------------------------------------------------------ */
+@layer base {
+  body {
+    background-color: var(--surface);
+    color: var(--fg);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--color-paper);
+  }
+
+  /* Visible focus ring for keyboard users (only when using the keyboard,
+     thanks to :focus-visible, so mouse clicks don't show it). */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* 5. ACCESSIBILITY: REDUCED MOTION -------------------------------------------
+   Visitors who enabled "Reduce motion" in their OS (e.g. because animations
+   cause them nausea) get an almost static site. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
