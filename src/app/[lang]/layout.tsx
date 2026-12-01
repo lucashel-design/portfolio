@@ -7,6 +7,7 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { siteUrl } from "@/lib/site-url";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
@@ -22,13 +23,12 @@ export function generateStaticParams() {
 
 // Translated <title> and description, plus hreflang links that tell search
 // engines "this page also exists in Spanish and Portuguese".
-// NEXT_PUBLIC_SITE_URL is set when the site is deployed (step 8).
 export async function generateMetadata({ params }: LayoutParams): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const dict = await getDictionary(lang);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(siteUrl),
     title: { default: dict.meta.title, template: `%s — Lucas Helfensteller` },
     description: dict.meta.description,
     alternates: {

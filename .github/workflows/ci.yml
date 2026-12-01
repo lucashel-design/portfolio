@@ -1,0 +1,29 @@
+# Runs on every push and pull request: the same checks as before a commit,
+# but on a clean machine. A red ✗ on GitHub means "do not merge".
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci installs exactly what package-lock.json says.
+      - run: npm ci
+
+      # Next.js 16 no longer runs ESLint during the build, so it runs here.
+      - run: npm run lint
+
+      # Type-checks and builds all pages. No secrets needed: the database and
+      # Resend are only used at runtime, when someone sends a message.
+      - run: npm run build
