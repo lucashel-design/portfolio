@@ -18,3 +18,4 @@ Each record follows the same process:
 | 005 | [3D scene](005-3d-scene.md) | Accepted |
 | 006 | [Contact form and database](006-contact-form.md) | Accepted |
 | 007 | [Deployment](007-deployment.md) | Accepted |
+| 008 | [Mobile performance](008-mobile-performance.md) | Accepted |
