@@ -144,6 +144,19 @@
   }
 }
 
+/* Hero entrance in pure CSS: starts with the first paint, no JavaScript.
+   Only transform moves, the text is never transparent, so it counts as
+   painted immediately (good for LCP). Reduced motion makes it instant. */
+.hero-rise {
+  animation: hero-rise var(--duration-slow) var(--ease-out-expo) both;
+}
+
+@keyframes hero-rise {
+  from {
+    transform: translateY(0.6em);
+  }
+}
+
 @keyframes reveal-fallback {
   to {
     visibility: visible;

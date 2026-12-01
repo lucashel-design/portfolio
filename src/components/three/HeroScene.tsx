@@ -3,6 +3,10 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { SpherePoster } from "./SpherePoster";
+
+// Same breakpoint as Tailwind's "md": below it, phones get the still poster.
+const WIDE = "(min-width: 768px)";
 
 // The 3D code (three.js + React Three Fiber) is downloaded as a separate
 // chunk, only in the browser and only after the page is interactive.
@@ -30,7 +34,8 @@ export function HeroScene() {
   // Decide once, in the browser, whether and how to render the scene.
   useEffect(() => {
     const el = ref.current;
-    if (!el || !hasWebGL()) return;
+    // Small screens: no three.js at all (the poster is shown instead).
+    if (!el || !window.matchMedia(WIDE).matches || !hasWebGL()) return;
     // Colors come from the design system tokens of the (dark) hero section.
     const style = getComputedStyle(el);
     const colors = { fg: style.getPropertyValue("--fg").trim(), accent: style.getPropertyValue("--accent").trim() };
@@ -80,6 +85,7 @@ export function HeroScene() {
 
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
+      <SpherePoster />
       {ready && (
         <ParticleSphere visible={visible} animate={ready.animate} colors={ready.colors} progress={progress} pointer={pointer} />
       )}

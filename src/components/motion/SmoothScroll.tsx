@@ -7,10 +7,11 @@ import { gsap, ScrollTrigger, MOTION_OK } from "@/lib/gsap";
 
 // Smooth, inertial scrolling (Lenis) on top of the browser's native scroll,
 // so sticky elements, anchors and the keyboard keep working.
-// Skipped entirely for visitors who prefer reduced motion.
 export function SmoothScroll() {
   useEffect(() => {
-    if (!window.matchMedia(MOTION_OK).matches) return;
+    // Skipped with reduced motion, and on touch screens: Lenis does not smooth
+    // touch scrolling, so there it would only cost CPU (ADR 008).
+    if (!window.matchMedia(MOTION_OK).matches || window.matchMedia("(pointer: coarse)").matches) return;
 
     const lenis = new Lenis({ anchors: true });
 

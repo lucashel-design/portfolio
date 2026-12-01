@@ -4,8 +4,6 @@ import { Container } from "@/components/ui/Container";
 import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
 import { cvPath, site } from "@/content/site";
-import { RevealText } from "@/components/motion/RevealText";
-import { Reveal } from "@/components/motion/Reveal";
 import { HeroScene } from "@/components/three/HeroScene";
 
 export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
@@ -14,10 +12,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
       <HeroScene />
       <Container className="relative">
         <Label>{dict.hero.role}</Label>
-        <RevealText as="h1" trigger="load" className="mt-6 text-display font-medium">
-          {dict.hero.title}
-        </RevealText>
-        <Reveal className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        {/* CSS-only entrance (hero-rise): the text is painted immediately and
+            slides into place, so it never waits for JavaScript (ADR 008). */}
+        <h1 className="hero-rise mt-6 text-display font-medium">{dict.hero.title}</h1>
+        <div className="hero-rise mt-10 flex flex-col gap-8 [animation-delay:150ms] md:flex-row md:items-end md:justify-between">
           <p className="max-w-xl text-lead text-muted">{dict.hero.subtitle}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href={`/${locale}#work`}>{dict.hero.cta} →</Button>
@@ -27,7 +25,7 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
               </Button>
             )}
           </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );
