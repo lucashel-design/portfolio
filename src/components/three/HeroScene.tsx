@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION_OK } from "@/lib/gsap";
+import { MOTION_OK } from "@/lib/gsap";
 import { SpherePoster } from "./SpherePoster";
 
 // Same breakpoint as Tailwind's "md": below it, phones get the still poster.
@@ -24,9 +24,9 @@ function hasWebGL() {
 
 // Decorative background of the hero. Everything here is optional: without
 // WebGL the hero simply keeps its dark background.
-export function HeroScene() {
+// `morph` (0 sphere → 3 cloud) is written by the scroll story (StoryPin).
+export function HeroScene({ morph }: { morph: React.RefObject<number> }) {
   const ref = useRef<HTMLDivElement>(null);
-  const progress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
   const [ready, setReady] = useState<{ colors: { fg: string; accent: string }; animate: boolean } | null>(null);
   const [visible, setVisible] = useState(true);
@@ -63,31 +63,11 @@ export function HeroScene() {
     return () => window.removeEventListener("pointermove", onMove);
   }, []);
 
-  // Scroll: the sphere disperses while the hero scrolls out of view.
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
-      gsap.matchMedia().add(MOTION_OK, () => {
-        ScrollTrigger.create({
-          trigger: el,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-          onUpdate: (self) => {
-            progress.current = self.progress;
-          },
-        });
-      });
-    },
-    { scope: ref },
-  );
-
   return (
     <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0">
       <SpherePoster />
       {ready && (
-        <ParticleSphere visible={visible} animate={ready.animate} colors={ready.colors} progress={progress} pointer={pointer} />
+        <ParticleSphere visible={visible} animate={ready.animate} colors={ready.colors} morph={morph} pointer={pointer} />
       )}
     </div>
   );

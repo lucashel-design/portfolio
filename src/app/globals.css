@@ -115,8 +115,12 @@
     scroll-behavior: smooth;
   }
 
+  /* The page itself is ink: every section paints its own surface, so this
+     only shows at the edges (overscroll) and behind the navbar while the hero
+     is pinned. It gives the light navbar text a real dark background in every
+     state, so contrast checks measure what people see (ADR 009). */
   body {
-    background-color: var(--surface);
+    background-color: var(--color-ink);
     color: var(--fg);
   }
 
@@ -154,6 +158,45 @@
 @keyframes hero-rise {
   from {
     transform: translateY(0.6em);
+  }
+}
+
+/* STORY (ADR 009): the hero chapters. By default (no JavaScript, or reduced
+   motion) they are normal blocks, one under the other. When the story can
+   run, they share ONE grid cell (stacked on top of each other) and all but
+   the first start hidden; StoryPin reveals them while the section is pinned.
+   Decided in CSS before any script runs, so the layout never jumps (CLS 0). */
+.story-stage {
+  display: grid;
+  gap: 6rem;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .story-stage {
+    gap: 0;
+  }
+
+  .story-stage > [data-chapter] {
+    grid-area: 1 / 1;
+    align-self: end;
+  }
+
+  .story-stage > [data-chapter]:not(:first-child),
+  .story-stage [data-scroll-cue] {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+/* The chevron inside the scroll cue moves down and back, slowly. It is on an
+   inner span because GSAP owns the transform of the button itself. */
+.scroll-cue-bob {
+  animation: scroll-cue-bob 2s var(--ease-in-out-quart) infinite;
+}
+
+@keyframes scroll-cue-bob {
+  50% {
+    transform: translateY(5px);
   }
 }
 

@@ -1,27 +1,45 @@
-// GLSL shaders for the particle sphere. They run on the GPU, once per point
+// GLSL shaders for the particle scene. They run on the GPU, once per point
 // (vertex shader) and once per pixel of each point (fragment shader).
+//
+// Every point knows FOUR positions: on a sphere (the built-in `position`),
+// on a ring, on a wave and in a scattered cloud. `uMorph`, driven by the
+// scroll story (ADR 009), blends between them: 0 sphere → 1 ring → 2 wave
+// → 3 cloud. The blending happens here, on the GPU, for all points at once.
 
 export const vertexShader = /* glsl */ `
   uniform float uTime;
-  uniform float uProgress;   // 0 = full sphere, 1 = fully dispersed (driven by scroll)
+  uniform float uMorph;
   uniform float uPixelRatio;
   uniform float uSize;
 
-  attribute vec3 aDirection; // random direction each point flies to
+  attribute vec3 aRing;
+  attribute vec3 aWave;
+  attribute vec3 aCloud;
   attribute float aRandom;   // 0..1, gives every point its own rhythm
   attribute float aAccent;   // 1 for the few blue points, 0 otherwise
 
   varying float vAccent;
   varying float vAlpha;
 
-  void main() {
-    // Gentle breathing on the surface, different for every point.
-    float wave = sin(uTime * 0.8 + aRandom * 6.2831) * 0.03;
-    vec3 pos = position * (1.0 + wave);
+  // Blend factor for one step of the morph (0..1, eased).
+  float step01(float m, float from) {
+    return smoothstep(0.0, 1.0, clamp(m - from, 0.0, 1.0));
+  }
 
-    // Dispersion: points leave the sphere at different speeds.
-    float spread = smoothstep(0.0, 1.0, uProgress * (0.6 + aRandom));
-    pos += aDirection * spread * 2.5;
+  void main() {
+    // Small per-point delay, so the shape changes like a flock, not a block.
+    float m = clamp(uMorph * 1.15 - aRandom * 0.45, 0.0, 3.0);
+
+    vec3 pos = mix(position, aRing, step01(m, 0.0));
+    pos = mix(pos, aWave, step01(m, 1.0));
+    pos = mix(pos, aCloud, step01(m, 2.0));
+
+    // The wave moves only while the points are (mostly) on it.
+    float onWave = 1.0 - min(abs(m - 2.0), 1.0);
+    pos.y += sin(pos.x * 3.0 + uTime * 1.2) * 0.12 * onWave;
+
+    // Gentle breathing, different for every point.
+    pos *= 1.0 + sin(uTime * 0.8 + aRandom * 6.2831) * 0.03;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
     gl_Position = projectionMatrix * mvPosition;
@@ -30,7 +48,8 @@ export const vertexShader = /* glsl */ `
     gl_PointSize = uSize * uPixelRatio * (0.5 + aRandom) * (1.0 / -mvPosition.z);
 
     vAccent = aAccent;
-    vAlpha = 1.0 - spread * 0.8;
+    // The cloud is sparser and dimmer, so the text on top stays readable.
+    vAlpha = 1.0 - step01(m, 2.0) * 0.55;
   }
 `;
 

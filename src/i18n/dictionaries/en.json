@@ -19,8 +19,20 @@
     "title": "I build interfaces.",
     "subtitle": "From professional kitchens to frontend: precise, consistent work, made to be used.",
     "cta": "See my work",
-    "cv": "Download CV"
+    "cv": "Download CV",
+    "scrollHint": "Scroll to my projects"
   },
+  "story": [
+    {
+      "text": "From professional kitchens to code."
+    },
+    {
+      "text": "Precise. Consistent. Made to be used."
+    },
+    {
+      "text": "Talk is cheap. Let me show you."
+    }
+  ],
   "work": {
     "label": "01 / Work",
     "title": "Selected work",

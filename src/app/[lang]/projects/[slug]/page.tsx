@@ -57,24 +57,28 @@ export default async function ProjectPage({ params }: PageParams) {
           <h1 className="mt-6 text-display font-medium">{project.title}</h1>
           <p className="mt-8 max-w-2xl text-lead text-muted">{project.summary[lang]}</p>
 
-          <dl className="mt-16 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
-            <div>
-              <dt><Label>{t.role}</Label></dt>
-              <dd className="mt-3">{t.roleValue}</dd>
-            </div>
-            <div>
-              <dt><Label>{t.stack}</Label></dt>
-              <dd className="mt-3">{project.stack.join(" · ")}</dd>
-            </div>
-            <div>
-              <dt><Label>{t.year}</Label></dt>
-              <dd className="mt-3">{project.year}</dd>
-            </div>
+          {/* Facts in a <dl> (term + description pairs, read as such by screen
+              readers); the action links sit next to it, outside the list. */}
+          <div className="mt-16 grid gap-8 border-t border-line pt-8 lg:grid-cols-4">
+            <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-3">
+              <div>
+                <dt><Label>{t.role}</Label></dt>
+                <dd className="mt-3">{t.roleValue}</dd>
+              </div>
+              <div>
+                <dt><Label>{t.stack}</Label></dt>
+                <dd className="mt-3">{project.stack.join(" · ")}</dd>
+              </div>
+              <div>
+                <dt><Label>{t.year}</Label></dt>
+                <dd className="mt-3">{project.year}</dd>
+              </div>
+            </dl>
             <div className="flex flex-col items-start gap-3">
               {project.live && <Button href={project.live}>{t.live} ↗</Button>}
               <Button href={project.github} variant="outline">{t.code} ↗</Button>
             </div>
-          </dl>
+          </div>
         </Container>
       </section>
 

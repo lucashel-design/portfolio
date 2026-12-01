@@ -19,8 +19,20 @@
     "title": "Construo interfaces.",
     "subtitle": "Das cozinhas profissionais para o frontend: trabalho preciso e consistente, feito para ser usado.",
     "cta": "Ver meus projetos",
-    "cv": "Baixar CV"
+    "cv": "Baixar CV",
+    "scrollHint": "Descer para os meus projetos"
   },
+  "story": [
+    {
+      "text": "Das cozinhas profissionais para o código."
+    },
+    {
+      "text": "Preciso. Consistente. Feito para ser usado."
+    },
+    {
+      "text": "Falar é fácil. Deixa eu te mostrar."
+    }
+  ],
   "work": {
     "label": "01 / Projetos",
     "title": "Trabalhos selecionados",
