@@ -45,6 +45,7 @@
       "Years in fast-paced professional kitchens taught me to deliver precise, consistent work under pressure and with priorities that change by the minute.",
       "Since August 2024 I have been training as a developer at Mate Academy, and I am studying Multiplatform and Web Application Development (DAM/DAW). Today I build interfaces with React, TypeScript and Next.js, and I am looking for a product team where I can ship real features and keep growing."
     ],
+    "photoAlt": "An old photo of Lucas in a professional kitchen, in chef whites",
     "toolboxLabel": "Toolbox",
     "toolbox": [
       "React",
@@ -115,7 +116,8 @@
     "code": "Code on GitHub",
     "problem": "The problem",
     "decisions": "Key decisions",
-    "next": "Next project"
+    "next": "Next project",
+    "gallery": "Screens"
   },
   "footer": {
     "built": "Built with Next.js · Designed in Figma",

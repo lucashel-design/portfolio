@@ -45,6 +45,7 @@
       "Años en cocinas profesionales de ritmo intenso me enseñaron a entregar un trabajo preciso y constante bajo presión y con prioridades que cambian a cada minuto.",
       "Desde agosto de 2024 me formo como desarrollador en Mate Academy y estudio el CFGS de Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW). Hoy construyo interfaces con React, TypeScript y Next.js, y busco un equipo de producto donde lanzar funcionalidades reales y seguir creciendo."
     ],
+    "photoAlt": "Una foto antigua de Lucas en una cocina profesional, con chaquetilla de cocinero",
     "toolboxLabel": "Herramientas",
     "toolbox": [
       "React",
@@ -115,7 +116,8 @@
     "code": "Código en GitHub",
     "problem": "El problema",
     "decisions": "Decisiones clave",
-    "next": "Siguiente proyecto"
+    "next": "Siguiente proyecto",
+    "gallery": "Pantallas"
   },
   "footer": {
     "built": "Hecho con Next.js · Diseñado en Figma",
