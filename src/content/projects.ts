@@ -32,16 +32,26 @@ export const projects: Project[] = [
     github: "https://github.com/lucashel-design/breakpoint",
     live: "https://breakpoint-lucas.vercel.app",
     cover: {
-      src: "/projects/breakpoint/station.webp",
-      width: 1470,
-      height: 721,
+      src: "/projects/breakpoint/scan.webp",
+      width: 1440,
+      height: 617,
       alt: {
-        en: "The Breakpoint 3D station: four modules around a glowing central eye",
-        es: "La estación 3D de Breakpoint: cuatro módulos alrededor de un ojo central luminoso",
-        pt: "A estação 3D do Breakpoint: quatro módulos ao redor de um olho central luminoso",
+        en: "An analysis in progress: each box of the cube is a file of the project, colored by the worst problem found",
+        es: "Un análisis en curso: cada caja del cubo es un archivo del proyecto, con el color del problema más grave encontrado",
+        pt: "Uma análise em andamento: cada caixa do cubo é um arquivo do projeto, com a cor do problema mais grave encontrado",
       },
     },
     gallery: [
+      {
+        src: "/projects/breakpoint/station.webp",
+        width: 1470,
+        height: 721,
+        alt: {
+          en: "The 3D station is the menu: four modules around a glowing central eye",
+          es: "La estación 3D es el menú: cuatro módulos alrededor de un ojo central luminoso",
+          pt: "A estação 3D é o menu: quatro módulos ao redor de um olho central luminoso",
+        },
+      },
       {
         src: "/projects/breakpoint/landing.webp",
         width: 1440,
