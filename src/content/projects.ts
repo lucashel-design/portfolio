@@ -19,6 +19,66 @@ export type Project = {
 // Order = order on the home page. The first one is featured (full width).
 export const projects: Project[] = [
   {
+    slug: "breakpoint",
+    title: "Breakpoint",
+    year: 2026,
+    stack: ["Next.js", "React", "TypeScript", "three.js", "GSAP", "Neon Postgres", "Drizzle", "Better Auth", "Claude API"],
+    github: "https://github.com/lucashel-design/breakpoint",
+    live: "https://breakpoint-lucas.vercel.app",
+    summary: {
+      en: "An AI inspection station for JS/TS and Python projects: it finds the bugs, build errors, fragile integrations, exposed secrets and security holes that can break them, inside a cinematic 3D interface.",
+      es: "Una estación de inspección con IA para proyectos JS/TS y Python: encuentra los bugs, errores de build, integraciones frágiles, secretos expuestos y agujeros de seguridad que pueden romperlos, dentro de una interfaz 3D cinematográfica.",
+      pt: "Uma estação de inspeção com IA para projetos JS/TS e Python: encontra os bugs, erros de build, integrações frágeis, segredos expostos e falhas de segurança que podem quebrá-los, dentro de uma interface 3D cinematográfica.",
+    },
+    problem: {
+      en: "Before shipping, a developer wants to know what can break the project and how someone could attack it — without handing their code or secrets to a third party, and with a report they can trust from one run to the next.",
+      es: "Antes de publicar, un desarrollador quiere saber qué puede romper el proyecto y cómo podrían atacarlo, sin entregar su código ni sus secretos a terceros y con un informe en el que pueda confiar de un análisis al siguiente.",
+      pt: "Antes de publicar, um desenvolvedor quer saber o que pode quebrar o projeto e como alguém poderia atacá-lo, sem entregar o código nem os segredos a terceiros e com um relatório em que possa confiar de uma análise para a outra.",
+    },
+    decisions: [
+      {
+        title: { en: "Secrets never leave the browser", es: "Los secretos nunca salen del navegador", pt: "Os segredos nunca saem do navegador" },
+        text: {
+          en: "The project is unzipped, filtered and masked in a Web Worker before upload; the server masks again and stores only short, AES-256-GCM encrypted snippets — never the project.",
+          es: "El proyecto se descomprime, filtra y enmascara en un Web Worker antes de subirse; el servidor vuelve a enmascarar y guarda solo fragmentos cortos cifrados con AES-256-GCM, nunca el proyecto.",
+          pt: "O projeto é descompactado, filtrado e mascarado em um Web Worker antes do upload; o servidor mascara de novo e guarda só trechos curtos criptografados com AES-256-GCM, nunca o projeto.",
+        },
+      },
+      {
+        title: { en: "Six categories and an attacker's view", es: "Seis categorías y la visión del atacante", pt: "Seis categorias e a visão do atacante" },
+        text: {
+          en: "Every run checks bugs, dependencies, secrets, integrations, syntax & build and vulnerabilities. For security, the model traces untrusted input from each entry point and describes how an attack would work — in words, never as a ready-made exploit.",
+          es: "Cada análisis revisa bugs, dependencias, secretos, integraciones, sintaxis y build, y vulnerabilidades. En seguridad, el modelo sigue cada dato no confiable desde la entrada y describe cómo sería el ataque, en palabras, nunca como un exploit listo.",
+          pt: "Cada análise verifica bugs, dependências, segredos, integrações, sintaxe e build, e vulnerabilidades. Em segurança, o modelo segue cada dado não confiável desde a entrada e descreve como seria o ataque, em palavras, nunca como um exploit pronto.",
+        },
+      },
+      {
+        title: { en: "An honest comparison", es: "Una comparación honesta", pt: "Uma comparação honesta" },
+        text: {
+          en: "AI output varies between runs, so a problem only counts as fixed or new when its file's SHA-256 fingerprint changed; the model's own variation is shown apart. A failed run never looks clean.",
+          es: "La salida de la IA varía entre análisis, así que un problema solo cuenta como corregido o nuevo cuando cambió la huella SHA-256 de su archivo; la variación del propio modelo se muestra aparte. Un análisis fallido nunca parece limpio.",
+          pt: "A saída da IA varia entre análises, então um problema só conta como corrigido ou novo quando a impressão digital SHA-256 do arquivo mudou; a variação do próprio modelo aparece à parte. Uma análise que falhou nunca parece limpa.",
+        },
+      },
+      {
+        title: { en: "Cinematic 3D that stays fast", es: "3D cinematográfico que sigue siendo rápido", pt: "3D cinematográfico que continua rápido" },
+        text: {
+          en: "A three.js station is the menu and a GSAP scroll story is the landing, with instancing and bloom. Phones and machines without a GPU get pre-rendered images instead: Lighthouse 100 on desktop.",
+          es: "Una estación en three.js es el menú y una historia con scroll en GSAP es la landing, con instancing y bloom. Los móviles y equipos sin GPU reciben imágenes pre-renderizadas: Lighthouse 100 en escritorio.",
+          pt: "Uma estação em three.js é o menu e uma história com scroll em GSAP é a landing, com instancing e bloom. Celulares e máquinas sem GPU recebem imagens pré-renderizadas: Lighthouse 100 no desktop.",
+        },
+      },
+      {
+        title: { en: "Decisions on record", es: "Decisiones documentadas", pt: "Decisões documentadas" },
+        text: {
+          en: "19 Architecture Decision Records explain every choice — options, trade-offs and what production taught me — alongside 94 tests, rate limits stored in Postgres and strict security headers.",
+          es: "19 Architecture Decision Records explican cada elección (opciones, compromisos y lo que me enseñó producción), junto con 94 tests, límites de peticiones guardados en Postgres y cabeceras de seguridad estrictas.",
+          pt: "19 Architecture Decision Records explicam cada escolha (opções, trade-offs e o que a produção me ensinou), junto com 94 testes, limites de requisições guardados no Postgres e cabeçalhos de segurança rígidos.",
+        },
+      },
+    ],
+  },
+  {
     slug: "finance-tracker",
     title: "Finance Tracker",
     year: 2026,
