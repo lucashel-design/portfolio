@@ -75,14 +75,20 @@ export async function sendContactMessage(_prev: ContactState, formData: FormData
   const to = process.env.CONTACT_TO_EMAIL;
   if (apiKey && to) {
     try {
-      await new Resend(apiKey).emails.send({
+      // The Resend SDK reports API failures (invalid key, unverified sender,
+      // quota) by returning { error } instead of throwing, so check it too.
+      const { error } = await new Resend(apiKey).emails.send({
         from: "Portfolio <onboarding@resend.dev>",
         to,
         replyTo: data.email, // "Reply" in your mail app answers the visitor
         subject: `New message from ${data.name} (${data.locale.toUpperCase()})`,
         text: `${data.name} <${data.email}>\n\n${data.message}`,
       });
+      if (error) {
+        console.error("[contact] email notification failed (message is saved)", error);
+      }
     } catch (error) {
+      // Network errors and other unexpected failures still throw.
       console.error("[contact] email notification failed (message is saved)", error);
     }
   }
