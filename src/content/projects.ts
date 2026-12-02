@@ -11,10 +11,16 @@ export type Project = {
   stack: string[];
   github: string;
   live?: string; // optional: shown only when the project is deployed
+  // Optional screenshots (in /public). Without a cover, the typographic
+  // placeholder is shown.
+  cover?: ProjectImage;
+  gallery?: ProjectImage[];
   summary: Localized;
   problem: Localized;
   decisions: { title: Localized; text: Localized }[];
 };
+
+export type ProjectImage = { src: string; width: number; height: number; alt: Localized };
 
 // Order = order on the home page. The first one is featured (full width).
 export const projects: Project[] = [
@@ -25,6 +31,48 @@ export const projects: Project[] = [
     stack: ["Next.js", "React", "TypeScript", "three.js", "GSAP", "Neon Postgres", "Drizzle", "Better Auth", "Claude API"],
     github: "https://github.com/lucashel-design/breakpoint",
     live: "https://breakpoint-lucas.vercel.app",
+    cover: {
+      src: "/projects/breakpoint/station.webp",
+      width: 1470,
+      height: 721,
+      alt: {
+        en: "The Breakpoint 3D station: four modules around a glowing central eye",
+        es: "La estación 3D de Breakpoint: cuatro módulos alrededor de un ojo central luminoso",
+        pt: "A estação 3D do Breakpoint: quatro módulos ao redor de um olho central luminoso",
+      },
+    },
+    gallery: [
+      {
+        src: "/projects/breakpoint/landing.webp",
+        width: 1440,
+        height: 900,
+        alt: {
+          en: "The landing: a cube of code modules under a beam of light",
+          es: "La landing: un cubo de módulos de código bajo un haz de luz",
+          pt: "A landing: um cubo de módulos de código sob um feixe de luz",
+        },
+      },
+      {
+        src: "/projects/breakpoint/report.webp",
+        width: 1470,
+        height: 831,
+        alt: {
+          en: "A report: problems by severity, the six checked categories and the comparison with the previous run",
+          es: "Un informe: problemas por gravedad, las seis categorías revisadas y la comparación con el análisis anterior",
+          pt: "Um relatório: problemas por gravidade, as seis categorias verificadas e a comparação com a análise anterior",
+        },
+      },
+      {
+        src: "/projects/breakpoint/report-detail.webp",
+        width: 1470,
+        height: 831,
+        alt: {
+          en: "A vulnerability in detail: code, why it is unsafe, how it is attacked and how to fix it",
+          es: "Una vulnerabilidad en detalle: código, por qué es insegura, cómo se ataca y cómo corregirla",
+          pt: "Uma vulnerabilidade em detalhe: código, por que é insegura, como é atacada e como corrigir",
+        },
+      },
+    ],
     summary: {
       en: "An AI inspection station for JS/TS and Python projects: it finds the bugs, build errors, fragile integrations, exposed secrets and security holes that can break them, inside a cinematic 3D interface.",
       es: "Una estación de inspección con IA para proyectos JS/TS y Python: encuentra los bugs, errores de build, integraciones frágiles, secretos expuestos y agujeros de seguridad que pueden romperlos, dentro de una interfaz 3D cinematográfica.",

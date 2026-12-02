@@ -18,7 +18,12 @@ export function ProjectCard({ project, locale, featured = false, viewLabel }: Pr
       href={`/${locale}/projects/${project.slug}`}
       className={`group flex flex-col gap-5 ${featured ? "md:col-span-2" : ""}`}
     >
-      <ProjectCover title={project.title} stack={project.stack} featured={featured} />
+      <ProjectCover
+        title={project.title}
+        stack={project.stack}
+        featured={featured}
+        image={project.cover && { src: project.cover.src, alt: project.cover.alt[locale] }}
+      />
       <div className="flex items-baseline justify-between gap-4 border-t border-line pt-5">
         <h3 className={`font-medium tracking-tight ${featured ? "text-h2" : "text-2xl"}`}>{project.title}</h3>
         <Label className="shrink-0 transition-colors group-hover:text-accent">{viewLabel} →</Label>

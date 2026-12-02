@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/i18n/config";
@@ -83,7 +84,13 @@ export default async function ProjectPage({ params }: PageParams) {
       </section>
 
       <Section theme="light">
-        <ProjectCover title={project.title} stack={project.stack} featured />
+        <ProjectCover
+          title={project.title}
+          stack={project.stack}
+          featured
+          priority
+          image={project.cover && { src: project.cover.src, alt: project.cover.alt[lang] }}
+        />
 
         <div className="mt-24 space-y-24 md:mt-32">
           <div className="grid gap-6 md:grid-cols-12 md:gap-8">
@@ -102,6 +109,29 @@ export default async function ProjectPage({ params }: PageParams) {
               ))}
             </ul>
           </div>
+
+          {project.gallery && project.gallery.length > 0 && (
+            <div className="grid gap-6 md:grid-cols-12 md:gap-8">
+              <Label className="md:col-span-4">03 / {t.gallery}</Label>
+              <ul className="flex flex-col gap-8 md:col-span-8">
+                {project.gallery.map((image) => (
+                  <li key={image.src}>
+                    <figure>
+                      <Image
+                        src={image.src}
+                        alt={image.alt[lang]}
+                        width={image.width}
+                        height={image.height}
+                        sizes="(min-width: 768px) 66vw, 100vw"
+                        className="w-full border border-line"
+                      />
+                      <figcaption className="mt-3 text-sm text-muted">{image.alt[lang]}</figcaption>
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </Section>
 
