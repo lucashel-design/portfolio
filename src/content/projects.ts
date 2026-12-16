@@ -199,57 +199,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "finance-tracker",
-    title: "Finance Tracker",
-    year: 2026,
-    stack: ["React", "TypeScript", "Supabase", "Vite", "PWA"],
-    github: "https://github.com/lucashel-design/finance-tracker",
-    summary: {
-      en: "A personal finance app with sync across devices, smart spreadsheet import and private, on-device insights.",
-      es: "Una app de finanzas personales con sincronización entre dispositivos, importación inteligente de hojas de cálculo e insights privados en el propio dispositivo.",
-      pt: "Um app de finanças pessoais com sincronização entre dispositivos, importação inteligente de planilhas e insights privados no próprio dispositivo.",
-    },
-    problem: {
-      en: "Keeping track of daily spending means importing bank exports, categorising hundreds of movements and understanding where the money goes — without handing personal financial data to third parties.",
-      es: "Controlar los gastos diarios implica importar extractos del banco, categorizar cientos de movimientos y entender a dónde va el dinero, sin entregar datos financieros personales a terceros.",
-      pt: "Controlar os gastos do dia a dia significa importar extratos do banco, categorizar centenas de movimentações e entender para onde vai o dinheiro, sem entregar dados financeiros pessoais a terceiros.",
-    },
-    decisions: [
-      {
-        title: { en: "Supabase with Row Level Security", es: "Supabase con Row Level Security", pt: "Supabase com Row Level Security" },
-        text: {
-          en: "Authentication and sync between devices, with database rules so every user can only read and write their own transactions.",
-          es: "Autenticación y sincronización entre dispositivos, con reglas en la base de datos para que cada usuario solo pueda leer y escribir sus propias transacciones.",
-          pt: "Autenticação e sincronização entre dispositivos, com regras no banco de dados para que cada usuário só possa ler e escrever as próprias transações.",
-        },
-      },
-      {
-        title: { en: "Insights computed in the browser", es: "Insights calculados en el navegador", pt: "Insights calculados no navegador" },
-        text: {
-          en: "Monthly comparisons, anomalies and repeated purchases are deterministic and run locally: no transaction is sent to an AI provider.",
-          es: "Las comparaciones mensuales, anomalías y compras repetidas son deterministas y se ejecutan en local: ninguna transacción se envía a un proveedor de IA.",
-          pt: "Comparações mensais, anomalias e compras repetidas são determinísticas e rodam localmente: nenhuma transação é enviada a um provedor de IA.",
-        },
-      },
-      {
-        title: { en: "An import that learns", es: "Una importación que aprende", pt: "Uma importação que aprende" },
-        text: {
-          en: "Large Excel/CSV files are imported in batches with a preview of recognised, pending, invalid and duplicate rows. Corrections are saved as per-user merchant rules.",
-          es: "Los archivos Excel/CSV grandes se importan por lotes con una vista previa de filas reconocidas, pendientes, inválidas y duplicadas. Las correcciones se guardan como reglas de comercios por usuario.",
-          pt: "Arquivos Excel/CSV grandes são importados em lotes, com uma prévia das linhas reconhecidas, pendentes, inválidas e duplicadas. As correções viram regras de estabelecimentos por usuário.",
-        },
-      },
-      {
-        title: { en: "Installable PWA", es: "PWA instalable", pt: "PWA instalável" },
-        text: {
-          en: "Bottom navigation for one-handed use, a cached interface and an offline queue that syncs new entries when the connection returns.",
-          es: "Navegación inferior para usar con una mano, interfaz en caché y una cola offline que sincroniza los nuevos movimientos al volver la conexión.",
-          pt: "Navegação inferior para usar com uma mão, interface em cache e uma fila offline que sincroniza os novos lançamentos quando a conexão volta.",
-        },
-      },
-    ],
-  },
-  {
     slug: "lucca-fuerte-cocina",
     title: "Lucca.Fuerte Cocina",
     year: 2026,

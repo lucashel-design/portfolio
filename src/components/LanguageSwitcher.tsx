@@ -7,7 +7,7 @@ import { useLanguage } from "@/context/LanguageContext";
 
 export function LanguageSwitcher() {
   const { locale: current, dict } = useLanguage();
-  const pathname = usePathname(); // e.g. "/pt/projects/finance-tracker"
+  const pathname = usePathname(); // e.g. "/pt/projects/spendc"
 
   // Replace only the first URL segment: "/pt/projects" → "/en/projects".
   // The visitor stays on the SAME page, just in another language.
