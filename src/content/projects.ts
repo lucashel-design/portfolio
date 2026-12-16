@@ -145,8 +145,8 @@ export const projects: Project[] = [
     live: "https://spendc-demo.vercel.app",
     cover: {
       src: "/projects/spendc/dashboard.webp",
-      width: 1470,
-      height: 432,
+      width: 1480,
+      height: 1110,
       alt: {
         en: "The dashboard: income, expenses and balance of the month, and a health bar for fixed and variable expenses compared with the yearly average",
         es: "El panel: ingresos, gastos y balance del mes, y una barra de salud para los gastos fijos y variables comparados con la media anual",
