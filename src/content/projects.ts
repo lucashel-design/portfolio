@@ -137,6 +137,68 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "spendc",
+    title: "SpendC",
+    year: 2026,
+    stack: ["React", "TypeScript", "Vite", "SCSS Modules", "Vercel Functions", "GitHub Actions", "Vitest"],
+    github: "https://github.com/lucashel-design/SpendC",
+    live: "https://spendc-demo.vercel.app",
+    cover: {
+      src: "/projects/spendc/dashboard.webp",
+      width: 1470,
+      height: 432,
+      alt: {
+        en: "The dashboard: income, expenses and balance of the month, and a health bar for fixed and variable expenses compared with the yearly average",
+        es: "El panel: ingresos, gastos y balance del mes, y una barra de salud para los gastos fijos y variables comparados con la media anual",
+        pt: "O painel: receitas, despesas e saldo do mês, e uma barra de saúde para as despesas fixas e variáveis comparadas com a média anual",
+      },
+    },
+    summary: {
+      en: "A personal finance dashboard fed by my real bank account through open banking: monthly totals and health bars that compare each spending group with its yearly average.",
+      es: "Un panel de finanzas personales alimentado por mi cuenta bancaria real mediante open banking: totales del mes y barras de salud que comparan cada grupo de gastos con su media anual.",
+      pt: "Um painel de finanças pessoais alimentado pela minha conta bancária real via open banking: totais do mês e barras de saúde que comparam cada grupo de gastos com a sua média anual.",
+    },
+    problem: {
+      en: "Bank apps show a long list of movements, but not whether this month is going better or worse than usual. I wanted that answer at a glance, updated automatically, without typing or importing anything.",
+      es: "Las apps de los bancos muestran una larga lista de movimientos, pero no si este mes va mejor o peor de lo habitual. Quería esa respuesta de un vistazo, actualizada sola, sin escribir ni importar nada.",
+      pt: "Os apps dos bancos mostram uma longa lista de movimentações, mas não se este mês está indo melhor ou pior do que o normal. Eu queria essa resposta num relance, atualizada sozinha, sem digitar nem importar nada.",
+    },
+    decisions: [
+      {
+        title: { en: "Open banking on a schedule", es: "Open banking programado", pt: "Open banking agendado" },
+        text: {
+          en: "A GitHub Action fetches new transactions through the Enable Banking API (PSD2), categorises them with keyword rules and commits them as JSON: no database needed, and always within the bank limit of 4 unattended requests per day.",
+          es: "Una GitHub Action obtiene las nuevas transacciones mediante la API de Enable Banking (PSD2), las categoriza con reglas de palabras clave y las guarda como JSON: sin base de datos y siempre dentro del límite del banco de 4 peticiones automáticas al día.",
+          pt: "Uma GitHub Action busca as novas transações pela API da Enable Banking (PSD2), categoriza com regras de palavras-chave e salva como JSON: sem banco de dados e sempre dentro do limite do banco de 4 requisições automáticas por dia.",
+        },
+      },
+      {
+        title: { en: "The token never reaches the browser", es: "El token nunca llega al navegador", pt: "O token nunca chega ao navegador" },
+        text: {
+          en: "The data lives in a private repository. Vercel serverless functions read it with a fine-grained, read-only GitHub token, and the React app only talks to those functions.",
+          es: "Los datos viven en un repositorio privado. Unas funciones serverless de Vercel los leen con un token de GitHub de solo lectura y permisos mínimos, y la app de React solo habla con esas funciones.",
+          pt: "Os dados ficam em um repositório privado. Funções serverless da Vercel leem esses dados com um token do GitHub somente leitura e com permissões mínimas, e o app React só conversa com essas funções.",
+        },
+      },
+      {
+        title: { en: "A public demo without real data", es: "Una demo pública sin datos reales", pt: "Uma demo pública sem dados reais" },
+        text: {
+          en: "A second Vercel project sets DEMO_MODE: it generates fake transactions from today's date and has no token configured, so the real deployment stays private.",
+          es: "Un segundo proyecto de Vercel activa DEMO_MODE: genera transacciones falsas a partir de la fecha de hoy y no tiene ningún token configurado, así el despliegue real sigue siendo privado.",
+          pt: "Um segundo projeto na Vercel ativa o DEMO_MODE: gera transações falsas a partir da data de hoje e não tem nenhum token configurado, então o deploy real continua privado.",
+        },
+      },
+      {
+        title: { en: "Tests that caught a real bug", es: "Tests que encontraron un bug real", pt: "Testes que acharam um bug real" },
+        text: {
+          en: "Vitest unit tests for the calculations showed a month with no spending returning -0 instead of 0. CI runs lint, tests and build on every pull request.",
+          es: "Los tests unitarios de Vitest de los cálculos mostraron que un mes sin gastos devolvía -0 en lugar de 0. La CI ejecuta lint, tests y build en cada pull request.",
+          pt: "Os testes unitários em Vitest dos cálculos mostraram que um mês sem gastos devolvia -0 em vez de 0. A CI roda lint, testes e build em cada pull request.",
+        },
+      },
+    ],
+  },
+  {
     slug: "finance-tracker",
     title: "Finance Tracker",
     year: 2026,
