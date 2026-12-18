@@ -148,15 +148,15 @@ export const projects: Project[] = [
       width: 1480,
       height: 1110,
       alt: {
-        en: "The dashboard: income, expenses and balance of the month, and a health bar for fixed and variable expenses compared with the yearly average",
-        es: "El panel: ingresos, gastos y balance del mes, y una barra de salud para los gastos fijos y variables comparados con la media anual",
-        pt: "O painel: receitas, despesas e saldo do mês, e uma barra de saúde para as despesas fixas e variáveis comparadas com a média anual",
+        en: "The dashboard: income, expenses and balance of the month, and a health bar for fixed and variable expenses compared with the average of the last 3 months",
+        es: "El panel: ingresos, gastos y balance del mes, y una barra de salud para los gastos fijos y variables comparados con la media de los últimos 3 meses",
+        pt: "O painel: receitas, despesas e saldo do mês, e uma barra de saúde para as despesas fixas e variáveis comparadas com a média dos últimos 3 meses",
       },
     },
     summary: {
-      en: "A personal finance dashboard fed by my real bank account through open banking: monthly totals and health bars that compare each spending group with its yearly average.",
-      es: "Un panel de finanzas personales alimentado por mi cuenta bancaria real mediante open banking: totales del mes y barras de salud que comparan cada grupo de gastos con su media anual.",
-      pt: "Um painel de finanças pessoais alimentado pela minha conta bancária real via open banking: totais do mês e barras de saúde que comparam cada grupo de gastos com a sua média anual.",
+      en: "A personal finance dashboard fed by my real bank account through open banking: monthly totals and health bars that compare each spending category with its average of the last 3 months and its monthly goal.",
+      es: "Un panel de finanzas personales alimentado por mi cuenta bancaria real mediante open banking: totales del mes y barras de salud que comparan cada categoría de gastos con su media de los últimos 3 meses y su meta mensual.",
+      pt: "Um painel de finanças pessoais alimentado pela minha conta bancária real via open banking: totais do mês e barras de saúde que comparam cada categoria de gastos com a média dos últimos 3 meses e a meta mensal.",
     },
     problem: {
       en: "Bank apps show a long list of movements, but not whether this month is going better or worse than usual. I wanted that answer at a glance, updated automatically, without typing or importing anything.",
