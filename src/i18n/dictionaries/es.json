@@ -42,46 +42,64 @@
     "label": "02 / Sobre mí",
     "title": "De la cocina al código. Aporto las dos cosas.",
     "body": [
-      "Años en cocinas profesionales de ritmo intenso me enseñaron a entregar un trabajo preciso y constante bajo presión y con prioridades que cambian a cada minuto.",
-      "Desde agosto de 2024 me formo como desarrollador en Mate Academy y estudio el CFGS de Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW). Hoy construyo interfaces con React, TypeScript y Next.js, y busco un equipo de producto donde lanzar funcionalidades reales y seguir creciendo."
+      "Pasé más de 10 años en cocinas profesionales de Australia, España y Brasil, cinco de ellos como segundo de cocina en Sídney, liderando equipos y formando a cocineros nuevos. También conozco el software de restauración desde el lado del usuario: migré una pizzería a Last.app, usé Loyverse y Consumer en el servicio diario y tuve mi propio negocio de delivery.",
+      "Terminé la parte frontend del programa Full Stack de Mate Academy (450 h), ahora hago el backend y estudio el CFGS de Desarrollo de Aplicaciones Web (DAM/DAW). Hoy construyo interfaces con React, TypeScript y Next.js, y busco un equipo de producto donde lanzar funcionalidades reales y seguir creciendo."
     ],
     "photoAlt": "Una foto antigua de Lucas en una cocina profesional, con chaquetilla de cocinero",
     "toolboxLabel": "Herramientas",
     "toolbox": [
       "React",
       "TypeScript",
-      "Next.js",
       "JavaScript",
-      "HTML y CSS",
-      "Tailwind CSS",
+      "Next.js",
+      "Redux Toolkit",
+      "HTML y CSS (Sass, Tailwind)",
+      "Node.js y Express",
+      "APIs REST",
+      "SQL y PostgreSQL",
       "Supabase",
-      "SQL",
-      "Git y GitHub"
+      "Git y GitHub",
+      "Vite"
     ],
     "languagesLabel": "Idiomas",
     "languages": [
       "Portugués — nativo",
       "Inglés — C1",
-      "Español — B2"
+      "Español — C1"
     ]
   },
   "journey": {
     "label": "03 / Trayectoria",
     "items": [
       {
-        "period": "Desde 08/2024",
-        "title": "Curso Full Stack Developer — Mate Academy",
-        "text": "Enfoque frontend con Git, HTML, CSS, JavaScript, TypeScript y React, además de fundamentos de backend con Node.js y SQL."
+        "period": "08/2024 – hoy",
+        "title": "Full Stack Developer — Mate Academy",
+        "text": "Frontend terminado en 09/2026 (450 h): HTML, CSS, JavaScript, TypeScript y React. Backend con Node.js y SQL en curso."
       },
       {
-        "period": "Ahora",
-        "title": "CFGS en Desarrollo de Aplicaciones Multiplataforma y Web (DAM/DAW)",
+        "period": "10/2026 – hoy",
+        "title": "CFGS en Desarrollo de Aplicaciones Web (DAM/DAW)",
         "text": "Primer curso: programación, bases de datos, sistemas informáticos, entornos de desarrollo y lenguajes de marcas."
       },
       {
-        "period": "Antes",
-        "title": "Cocinero — cocinas profesionales",
-        "text": "Servicio de ritmo intenso en Cádiz: trabajo en equipo, atención al detalle y calma bajo presión."
+        "period": "07/2025 – 09/2026",
+        "title": "Cocinero — El Perrito Portals, Mallorca",
+        "text": "Cocina de dos personas, ~80 cubiertos por servicio. Llevaba el flujo de comandas en Loyverse: pedidos priorizados por mesa y pase, alérgenos marcados."
+      },
+      {
+        "period": "2022 – 2024",
+        "title": "Asesor de carta y sistemas — Satrigo Pizzeria",
+        "text": "Pasé el restaurante de su antiguo TPV a Last.app en menos de una semana: configuré toda la carta y formé a la persona que formó al equipo."
+      },
+      {
+        "period": "05/2021 – 03/2022",
+        "title": "Fundador y cocinero — Sloth Foods, Brasil",
+        "text": "Hamburguesería solo de delivery que llevaba yo solo: carta, costes, proveedores, cocina y pedidos por iFood, Uber Eats, WhatsApp y Consumer."
+      },
+      {
+        "period": "08/2014 – 09/2019",
+        "title": "Segundo de cocina — Armchair Collective, Sídney",
+        "text": "Cafetería de ~100 cubiertos por servicio: lideré equipos de 3 a 6 personas, formé a cocineros nuevos e hice turnos y cartas dentro del presupuesto."
       }
     ]
   },
@@ -103,6 +121,20 @@
       "message": "Escribe al menos 10 caracteres.",
       "rateLimit": "Demasiados mensajes en poco tiempo. Inténtalo de nuevo en una hora o escríbeme directamente.",
       "server": "Algo ha fallado por mi parte. Escríbeme directamente por email."
+    }
+  },
+  "cv": {
+    "label": "CV",
+    "title": "Elige el CV según el puesto.",
+    "open": "Abrir",
+    "download": "Descargar",
+    "roles": {
+      "frontend": "Desarrollador Frontend Junior",
+      "support": "Soporte técnico / Implantación — Software para hostelería"
+    },
+    "languages": {
+      "en": "Inglés",
+      "es": "Español"
     }
   },
   "project": {

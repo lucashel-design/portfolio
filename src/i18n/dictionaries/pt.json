@@ -42,46 +42,64 @@
     "label": "02 / Sobre mim",
     "title": "Da cozinha para o código. Trago os dois.",
     "body": [
-      "Anos em cozinhas profissionais de ritmo intenso me ensinaram a entregar um trabalho preciso e consistente sob pressão e com prioridades que mudam a cada minuto.",
-      "Desde agosto de 2024 eu me formo como desenvolvedor na Mate Academy e estudo o curso técnico superior de Desenvolvimento de Aplicações Multiplataforma e Web (DAM/DAW). Hoje construo interfaces com React, TypeScript e Next.js, e procuro um time de produto onde eu possa entregar funcionalidades reais e continuar crescendo."
+      "Passei mais de 10 anos em cozinhas profissionais na Austrália, na Espanha e no Brasil, cinco deles como sous chef em Sydney, liderando equipes e treinando cozinheiros novos. Também conheço o software de restaurante do lado de quem usa: migrei uma pizzaria para o Last.app, usei Loyverse e Consumer no serviço do dia a dia e tive o meu próprio delivery.",
+      "Concluí a parte de frontend do programa Full Stack da Mate Academy (450 h), agora faço o backend e estudo o curso técnico superior de Desenvolvimento de Aplicações Web (DAM/DAW). Hoje construo interfaces com React, TypeScript e Next.js, e procuro um time de produto onde eu possa entregar funcionalidades reais e continuar crescendo."
     ],
     "photoAlt": "Uma foto antiga do Lucas em uma cozinha profissional, de dólmã de cozinheiro",
     "toolboxLabel": "Ferramentas",
     "toolbox": [
       "React",
       "TypeScript",
-      "Next.js",
       "JavaScript",
-      "HTML e CSS",
-      "Tailwind CSS",
+      "Next.js",
+      "Redux Toolkit",
+      "HTML e CSS (Sass, Tailwind)",
+      "Node.js e Express",
+      "APIs REST",
+      "SQL e PostgreSQL",
       "Supabase",
-      "SQL",
-      "Git e GitHub"
+      "Git e GitHub",
+      "Vite"
     ],
     "languagesLabel": "Idiomas",
     "languages": [
       "Português — nativo",
       "Inglês — C1",
-      "Espanhol — B2"
+      "Espanhol — C1"
     ]
   },
   "journey": {
     "label": "03 / Trajetória",
     "items": [
       {
-        "period": "Desde 08/2024",
-        "title": "Curso Full Stack Developer — Mate Academy",
-        "text": "Foco em frontend com Git, HTML, CSS, JavaScript, TypeScript e React, além de fundamentos de backend com Node.js e SQL."
+        "period": "08/2024 – hoje",
+        "title": "Full Stack Developer — Mate Academy",
+        "text": "Frontend concluído em 09/2026 (450 h): HTML, CSS, JavaScript, TypeScript e React. Backend com Node.js e SQL em andamento."
       },
       {
-        "period": "Agora",
-        "title": "Técnico superior em Desenvolvimento de Aplicações Multiplataforma e Web (DAM/DAW)",
+        "period": "10/2026 – hoje",
+        "title": "Técnico superior em Desenvolvimento de Aplicações Web (DAM/DAW)",
         "text": "Primeiro ano: programação, bancos de dados, sistemas informáticos, ambientes de desenvolvimento e linguagens de marcação."
       },
       {
-        "period": "Antes",
-        "title": "Cozinheiro — cozinhas profissionais",
-        "text": "Serviço de ritmo intenso em Cádiz: trabalho em equipe, atenção aos detalhes e calma sob pressão."
+        "period": "07/2025 – 09/2026",
+        "title": "Cozinheiro — El Perrito Portals, Maiorca",
+        "text": "Cozinha de duas pessoas, ~80 couverts por serviço. Cuidava do fluxo de pedidos no Loyverse: pedidos priorizados por mesa e etapa, alérgenos sinalizados."
+      },
+      {
+        "period": "2022 – 2024",
+        "title": "Consultor de cardápio e sistemas — Satrigo Pizzeria",
+        "text": "Migrei o restaurante do PDV antigo para o Last.app em menos de uma semana: configurei todo o cardápio e treinei a pessoa que treinou a equipe."
+      },
+      {
+        "period": "05/2021 – 03/2022",
+        "title": "Fundador e cozinheiro — Sloth Foods, Brasil",
+        "text": "Hamburgueria só de delivery que eu tocava sozinho: cardápio, custos, fornecedores, cozinha e pedidos por iFood, Uber Eats, WhatsApp e Consumer."
+      },
+      {
+        "period": "08/2014 – 09/2019",
+        "title": "Sous chef — Armchair Collective, Sydney",
+        "text": "Café de ~100 couverts por serviço: liderei equipes de 3 a 6 pessoas, treinei cozinheiros novos e fiz escalas e cardápios dentro do orçamento."
       }
     ]
   },
@@ -103,6 +121,20 @@
       "message": "Escreva pelo menos 10 caracteres.",
       "rateLimit": "Muitas mensagens em pouco tempo. Tente de novo daqui a uma hora ou me escreva diretamente.",
       "server": "Algo deu errado do meu lado. Me escreva diretamente por e-mail."
+    }
+  },
+  "cv": {
+    "label": "CV",
+    "title": "Escolha o CV para a vaga.",
+    "open": "Abrir",
+    "download": "Baixar",
+    "roles": {
+      "frontend": "Desenvolvedor Frontend Júnior",
+      "support": "Suporte técnico / Implantação — Software para restaurantes"
+    },
+    "languages": {
+      "en": "Inglês",
+      "es": "Espanhol"
     }
   },
   "project": {

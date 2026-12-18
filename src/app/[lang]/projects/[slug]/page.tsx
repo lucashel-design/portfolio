@@ -14,7 +14,7 @@ import { ProjectCover } from "@/components/ui/ProjectCover";
 type PageParams = { params: Promise<{ lang: string; slug: string }> };
 
 // One page per project, generated at build time. Combined with the
-// [lang] layout this produces 3 languages × 3 projects = 9 static pages.
+// [lang] layout this produces 3 languages × N projects = 3N static pages.
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
 }

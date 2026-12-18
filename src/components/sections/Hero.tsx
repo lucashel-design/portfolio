@@ -3,7 +3,6 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
-import { cvPath, site } from "@/content/site";
 import { StoryPin } from "./StoryPin";
 
 const chapterText = "max-w-5xl text-[clamp(2.75rem,7vw,7rem)] leading-[0.95] tracking-[-0.04em] font-medium";
@@ -23,11 +22,10 @@ export function Hero({ locale, dict }: { locale: Locale; dict: Dictionary }) {
           <p className="max-w-xl text-lead text-muted">{dict.hero.subtitle}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Button href={`/${locale}#work`}>{dict.hero.cta} →</Button>
-            {site.cvAvailable && (
-              <Button href={cvPath(locale)} variant="outline">
-                {dict.hero.cv} ↓
-              </Button>
-            )}
+            {/* Goes to the CV block in Contact, where the recruiter picks the role (ADR 010). */}
+            <Button href={`/${locale}#cv`} variant="outline">
+              {dict.hero.cv} ↓
+            </Button>
           </div>
         </div>
       </div>

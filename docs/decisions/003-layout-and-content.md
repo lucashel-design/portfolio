@@ -63,6 +63,7 @@ that shaped this step:
 - **Decision:** one PDF per language at `public/cv/cv-{lang}.pdf`, behind the
   `site.cvAvailable` flag in `src/content/site.ts`.
 - **Why:** the buttons stay hidden instead of linking to a 404 until the files exist.
+- **Superseded by [ADR 010](010-cv-and-content.md):** the CVs are split by role, not by language.
 
 ### N6 — Contact form
 

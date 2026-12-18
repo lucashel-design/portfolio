@@ -42,46 +42,64 @@
     "label": "02 / About",
     "title": "From the kitchen to the code. I bring both.",
     "body": [
-      "Years in fast-paced professional kitchens taught me to deliver precise, consistent work under pressure and with priorities that change by the minute.",
-      "Since August 2024 I have been training as a developer at Mate Academy, and I am studying Multiplatform and Web Application Development (DAM/DAW). Today I build interfaces with React, TypeScript and Next.js, and I am looking for a product team where I can ship real features and keep growing."
+      "I spent 10+ years in professional kitchens in Australia, Spain and Brazil, five of them as a sous chef in Sydney, leading teams and training new cooks. I also know restaurant software from the user's side: I moved a pizzeria to Last.app, used Loyverse and Consumer in daily service and ran my own delivery business.",
+      "I completed the frontend part of the Full Stack program at Mate Academy (450 h), I am now doing the backend, and I study Web Application Development (DAM/DAW). Today I build interfaces with React, TypeScript and Next.js, and I am looking for a product team where I can ship real features and keep growing."
     ],
     "photoAlt": "An old photo of Lucas in a professional kitchen, in chef whites",
     "toolboxLabel": "Toolbox",
     "toolbox": [
       "React",
       "TypeScript",
-      "Next.js",
       "JavaScript",
-      "HTML & CSS",
-      "Tailwind CSS",
+      "Next.js",
+      "Redux Toolkit",
+      "HTML & CSS (Sass, Tailwind)",
+      "Node.js & Express",
+      "REST APIs",
+      "SQL & PostgreSQL",
       "Supabase",
-      "SQL",
-      "Git & GitHub"
+      "Git & GitHub",
+      "Vite"
     ],
     "languagesLabel": "Languages",
     "languages": [
       "Portuguese — native",
       "English — C1",
-      "Spanish — B2"
+      "Spanish — C1"
     ]
   },
   "journey": {
     "label": "03 / Journey",
     "items": [
       {
-        "period": "Since 08/2024",
-        "title": "Full Stack Developer course — Mate Academy",
-        "text": "Frontend focus with Git, HTML, CSS, JavaScript, TypeScript and React, plus backend fundamentals with Node.js and SQL."
+        "period": "08/2024 – now",
+        "title": "Full Stack Developer — Mate Academy",
+        "text": "Frontend completed in 09/2026 (450 h): HTML, CSS, JavaScript, TypeScript and React. Backend with Node.js and SQL in progress."
       },
       {
-        "period": "Now",
-        "title": "Higher VET in Multiplatform & Web App Development (DAM/DAW)",
+        "period": "10/2026 – now",
+        "title": "Higher VET in Web Application Development (DAM/DAW)",
         "text": "First year: programming, databases, computer systems, development environments and markup languages."
       },
       {
-        "period": "Before",
-        "title": "Cook — professional kitchens",
-        "text": "Fast-paced service in Cádiz: teamwork, attention to detail and calm under pressure."
+        "period": "07/2025 – 09/2026",
+        "title": "Cook — El Perrito Portals, Mallorca",
+        "text": "Two-person kitchen, ~80 covers per service. Ran the Loyverse ticket flow: orders prioritised by table and course, allergens flagged."
+      },
+      {
+        "period": "2022 – 2024",
+        "title": "Menu & systems advisor — Satrigo Pizzeria",
+        "text": "Moved the restaurant from its old POS to Last.app in under a week: set up the full menu and trained the person who trained the staff."
+      },
+      {
+        "period": "05/2021 – 03/2022",
+        "title": "Founder & cook — Sloth Foods, Brazil",
+        "text": "A delivery-only burger business I ran alone: menu, costs, suppliers, cooking and orders through iFood, Uber Eats, WhatsApp and Consumer."
+      },
+      {
+        "period": "08/2014 – 09/2019",
+        "title": "Sous chef — Armchair Collective, Sydney",
+        "text": "A café of ~100 covers per service: led teams of 3–6, trained new cooks, wrote rosters and menus within budget."
       }
     ]
   },
@@ -103,6 +121,20 @@
       "message": "Please write at least 10 characters.",
       "rateLimit": "Too many messages in a short time. Please try again in an hour, or email me directly.",
       "server": "Something went wrong on my side. Please email me directly."
+    }
+  },
+  "cv": {
+    "label": "CV",
+    "title": "Pick the CV for the role.",
+    "open": "Open",
+    "download": "Download",
+    "roles": {
+      "frontend": "Junior Frontend Developer",
+      "support": "Technical Support / Implementation — Restaurant Tech"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Spanish"
     }
   },
   "project": {

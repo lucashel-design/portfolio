@@ -20,7 +20,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Work locale={lang} dict={dict} />
       <About dict={dict} />
       <Journey dict={dict} />
-      <Contact locale={lang} dict={dict} />
+      <Contact dict={dict} />
     </main>
   );
 }

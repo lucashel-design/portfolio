@@ -129,9 +129,17 @@ export const projects: Project[] = [
       {
         title: { en: "Decisions on record", es: "Decisiones documentadas", pt: "Decisões documentadas" },
         text: {
-          en: "19 Architecture Decision Records explain every choice — options, trade-offs and what production taught me — alongside 94 tests, rate limits stored in Postgres and strict security headers.",
-          es: "19 Architecture Decision Records explican cada elección (opciones, compromisos y lo que me enseñó producción), junto con 94 tests, límites de peticiones guardados en Postgres y cabeceras de seguridad estrictas.",
-          pt: "19 Architecture Decision Records explicam cada escolha (opções, trade-offs e o que a produção me ensinou), junto com 94 testes, limites de requisições guardados no Postgres e cabeçalhos de segurança rígidos.",
+          en: "21 Architecture Decision Records explain every choice — options, trade-offs and what production taught me — alongside 101 tests, rate limits stored in Postgres and strict security headers.",
+          es: "21 Architecture Decision Records explican cada elección (opciones, compromisos y lo que me enseñó producción), junto con 101 tests, límites de peticiones guardados en Postgres y cabeceras de seguridad estrictas.",
+          pt: "21 Architecture Decision Records explicam cada escolha (opções, trade-offs e o que a produção me ensinou), junto com 101 testes, limites de requisições guardados no Postgres e cabeçalhos de segurança rígidos.",
+        },
+      },
+      {
+        title: { en: "Built AI-first", es: "Hecho con IA desde el inicio", pt: "Feito com IA desde o início" },
+        text: {
+          en: "I designed the architecture and made every technical decision, documented in the ADRs; the code was generated with Claude and reviewed by me.",
+          es: "Diseñé la arquitectura y tomé cada decisión técnica, documentada en los ADR; el código se generó con Claude y lo revisé yo.",
+          pt: "Eu desenhei a arquitetura e tomei cada decisão técnica, documentada nos ADRs; o código foi gerado com o Claude e revisado por mim.",
         },
       },
     ],
@@ -194,76 +202,6 @@ export const projects: Project[] = [
           en: "Vitest unit tests for the calculations showed a month with no spending returning -0 instead of 0. CI runs lint, tests and build on every pull request.",
           es: "Los tests unitarios de Vitest de los cálculos mostraron que un mes sin gastos devolvía -0 en lugar de 0. La CI ejecuta lint, tests y build en cada pull request.",
           pt: "Os testes unitários em Vitest dos cálculos mostraram que um mês sem gastos devolvia -0 em vez de 0. A CI roda lint, testes e build em cada pull request.",
-        },
-      },
-    ],
-  },
-  {
-    slug: "lucca-fuerte-cocina",
-    title: "Lucca.Fuerte Cocina",
-    year: 2026,
-    stack: ["Next.js", "React", "TypeScript"],
-    github: "https://github.com/lucashel-design/lucca-fuerte-cocina",
-    summary: {
-      en: "A “today I’m cooking X” MVP: a chef-style coach turns a craving into a recipe and guides you step by step, with timers.",
-      es: "Un MVP de “hoy cocino X”: un coach tipo chef convierte un antojo en receta y te guía paso a paso, con temporizadores.",
-      pt: "Um MVP de “hoje eu cozinho X”: um coach estilo chef transforma uma vontade em receita e te guia passo a passo, com timers.",
-    },
-    problem: {
-      en: "A recipe is hard to follow while you are actually cooking. The app keeps one step on screen at a time, with a timer whenever the step needs one.",
-      es: "Una receta es difícil de seguir mientras estás cocinando. La app muestra un paso cada vez, con temporizador cuando el paso lo necesita.",
-      pt: "Uma receita é difícil de seguir enquanto você está cozinhando. O app mostra um passo por vez, com timer sempre que o passo precisa.",
-    },
-    decisions: [
-      {
-        title: { en: "Recipe as structured JSON", es: "Receta en JSON estructurado", pt: "Receita em JSON estruturado" },
-        text: {
-          en: "The recipe is generated as JSON, so the interface can render ingredients, steps and timers instead of a block of text.",
-          es: "La receta se genera en JSON, para que la interfaz pueda mostrar ingredientes, pasos y temporizadores en lugar de un bloque de texto.",
-          pt: "A receita é gerada em JSON, para que a interface mostre ingredientes, passos e timers em vez de um bloco de texto.",
-        },
-      },
-      {
-        title: { en: "Step-by-step cooking mode", es: "Modo cocina paso a paso", pt: "Modo cozinha passo a passo" },
-        text: {
-          en: "One step at a time with a built-in timer, designed to be used with busy hands.",
-          es: "Un paso cada vez con temporizador integrado, pensado para usarse con las manos ocupadas.",
-          pt: "Um passo por vez com timer integrado, pensado para usar com as mãos ocupadas.",
-        },
-      },
-    ],
-  },
-  {
-    slug: "project-planner-ai",
-    title: "Project Planner AI",
-    year: 2026,
-    stack: ["JavaScript", "HTML", "CSS", "LocalStorage"],
-    github: "https://github.com/lucashel-design/project-planner-ai",
-    summary: {
-      en: "Turns a simple idea into a structured project through a guided briefing, tasks and progress tracking.",
-      es: "Convierte una idea sencilla en un proyecto estructurado mediante un briefing guiado, tareas y seguimiento del progreso.",
-      pt: "Transforma uma ideia simples em um projeto estruturado com um briefing guiado, tarefas e acompanhamento do progresso.",
-    },
-    problem: {
-      en: "Starting a project from an empty structure is hard. The app starts from the idea and asks the right questions to turn it into a clear plan.",
-      es: "Empezar un proyecto desde una estructura vacía es difícil. La app parte de la idea y hace las preguntas adecuadas para convertirla en un plan claro.",
-      pt: "Começar um projeto a partir de uma estrutura vazia é difícil. O app parte da ideia e faz as perguntas certas para transformá-la em um plano claro.",
-    },
-    decisions: [
-      {
-        title: { en: "No framework, on purpose", es: "Sin framework, a propósito", pt: "Sem framework, de propósito" },
-        text: {
-          en: "Built with vanilla JavaScript to practise state management, DOM updates and code organisation from first principles.",
-          es: "Hecho con JavaScript puro para practicar gestión de estado, actualizaciones del DOM y organización del código desde la base.",
-          pt: "Feito com JavaScript puro para praticar gerenciamento de estado, atualizações do DOM e organização do código desde a base.",
-        },
-      },
-      {
-        title: { en: "Persistence with LocalStorage", es: "Persistencia con LocalStorage", pt: "Persistência com LocalStorage" },
-        text: {
-          en: "Projects and their history are saved in the browser, so users can close the tab and resume their work later.",
-          es: "Los proyectos y su historial se guardan en el navegador, así el usuario puede cerrar la pestaña y retomar su trabajo después.",
-          pt: "Os projetos e o histórico ficam salvos no navegador, então o usuário pode fechar a aba e retomar o trabalho depois.",
         },
       },
     ],
